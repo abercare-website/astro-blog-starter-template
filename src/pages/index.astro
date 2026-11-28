@@ -1,50 +1,223 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 ---
 
-<!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABERCARE</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter, Arial, sans-serif;
+}
+
+body{
+background:#0A0A0A;
+color:#fff;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 8%;
+border-bottom:1px solid rgba(212,175,55,.3);
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:#D4AF37;
+}
+
+nav{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+}
+
+.lang{
+color:#D4AF37;
+font-weight:bold;
+}
+
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:64px;
+color:#D4AF37;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:700px;
+font-size:20px;
+margin-bottom:30px;
+line-height:1.8;
+}
+
+.button{
+background:#D4AF37;
+color:black;
+padding:16px 35px;
+border-radius:40px;
+font-weight:bold;
+text-decoration:none;
+}
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+font-size:42px;
+text-align:center;
+margin-bottom:40px;
+color:#D4AF37;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#141414;
+border:1px solid rgba(212,175,55,.4);
+border-radius:20px;
+padding:30px;
+}
+
+.card h3{
+color:#D4AF37;
+margin-bottom:15px;
+}
+
+.about{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:1.9;
+}
+
+.contact{
+text-align:center;
+line-height:2;
+}
+
+footer{
+text-align:center;
+padding:40px;
+border-top:1px solid rgba(212,175,55,.3);
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+nav{
+font-size:14px;
+gap:10px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">ABERCARE</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+<span class="lang">EN | AL</span>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Premium Care. Trusted Quality.</h1>
+
+<p>
+ABERCARE delivers premium healthcare and care products designed for quality, comfort and wellbeing.
+</p>
+
+<a href="#products" class="button">
+Explore Products
+</a>
+</section>
+
+<section id="products">
+<h2 class="section-title">Our Products</h2>
+
+<div class="products">
+
+<div class="card">
+<h3>Premium Care Solutions</h3>
+<p>High quality healthcare products for modern care needs.</p>
+</div>
+
+<div class="card">
+<h3>Healthcare Accessories</h3>
+<p>Reliable and professional healthcare accessories.</p>
+</div>
+
+<div class="card">
+<h3>Daily Care Essentials</h3>
+<p>Practical products supporting everyday wellbeing.</p>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+ABERCARE is committed to delivering premium care solutions with a strong focus on quality, reliability and customer satisfaction.
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact</h2>
+
+<div class="contact">
+<p>info@abercare.net</p>
+<p>Albania</p>
+</div>
+</section>
+
+<footer>
+© 2026 ABERCARE. All Rights Reserved.
+</footer>
+
+</body>
 </html>

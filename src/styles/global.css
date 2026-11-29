@@ -100,10 +100,7 @@ input {
 table {
 	width: 100%;
 }
-img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
+
 }
 code {
 	padding: 2px 5px;
@@ -172,6 +169,74 @@ hr {
   color: #D4AF37;
   text-decoration: none;
   transition: color 0.3s ease;
+}/* ABERCARE Instagram link */
+.social-link {
+  color: #D4AF37;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-link:hover {
+  color: #fff;
+}
+
+/* Üst menü */
+header {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto minmax(70px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 16px 8%;
+}
+
+/* Logo boyutu */
+.logo img {
+  display: block;
+  width: 100px;
+  height: 30px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Menü sekmeleri */
+nav {
+  display: flex;
+  justify-self: center;
+  gap: 32px;
+}
+
+/* Dil seçimi */
+.language {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 9px;
+}
+
+@media (max-width: 900px) {
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo img {
+    width: 90px;
+    height: 27px;
+  }
+
+  .language {
+    margin-left: auto;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
 }
 
 .social-link:hover {
@@ -233,9 +298,7 @@ nav {
     gap: 18px;
   }
 
-  .logo img {
-    width: 140px;
-    height: 42px;
+
   }
 
   .language {

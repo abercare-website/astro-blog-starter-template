@@ -1,435 +1,121 @@
-
 ---
 ---
 
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ABERCARE – Premium care, wherever life takes you." />
-  <title>ABERCARE | Premium Everyday Care</title>
-</head>
+<header>
+  <nav aria-label="Main navigation">
+    <a href="#home" data-i18n="home">Home</a>
+    <a href="#products" data-i18n="productsNav">Our Products</a>
+    <a href="#about" data-i18n="aboutNav">About Us</a>
+    <a href="#contact" data-i18n="contactNav">Contact</a>
+  </nav>
 
-<body>
-  <header>
-    <a class="logo" href="#home">
-  <img src="/logo.jpeg" alt="ABERCARE Logo" />
-</a>
-
-    <nav>
-      <a href="#home" data-i18n="home">Home</a>
-      <a href="#products" data-i18n="productsNav">Our Products</a>
-      <a href="#about" data-i18n="aboutNav">About Us</a>
-      <a href="#contact" data-i18n="contactNav">Contact</a>
-    </nav>
-
-    <div class="language">
-      <button type="button" class="lang-btn active" data-lang="en">EN</button>
-      <span>|</span>
-      <button type="button" class="lang-btn" data-lang="sq">SQ</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="eyebrow" data-i18n="heroEyebrow">EVERYWHERE CARE</span>
-
-        <h1 data-i18n="heroTitle">CARE BEYOND<br /><span>EVERYWHERE.</span></h1>
-
-        <p data-i18n="heroText">
-          A clean feeling. Wherever life takes you.
-          Discover the ABERCARE approach to everyday care.
-        </p>
-
-        <a href="#products" class="button" data-i18n="discover">DISCOVER MORE ↗</a>
-      </div>
-
-      <div class="hero-bottom" data-i18n="heroBottom">
-        PREMIUM CARE &nbsp; · &nbsp; EVERYDAY COMFORT
-      </div>
-    </section>
-
-    <section class="products" id="products">
-      <span class="eyebrow" data-i18n="collection">OUR COLLECTION</span>
-      <h2 data-i18n="productsTitle">Everyday care, <span>reimagined.</span></h2>
-
-      <div class="product-card">
-        <div class="product-symbol">A</div>
-        <h3 data-i18n="productName">Premium Single-Use Wet Wipes</h3>
-        <p data-i18n="productText">
-          Convenient individual sachets designed
-          for freshness and care on the go.
-        </p>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <span class="eyebrow" data-i18n="standard">THE ABERCARE STANDARD</span>
-      <h2 data-i18n="aboutTitle">Care is in every detail.</h2>
-      <p data-i18n="aboutText">
-        ABERCARE is a care brand built around quality,
-        convenience and a clean feeling wherever you go.
-      </p>
-    </section>
-
-   
-<section class="contact" id="contact">
-  <span class="eyebrow" data-i18n="getInTouch">GET IN TOUCH</span>
-  <h2 data-i18n="contactTitle">Let's connect.</h2>
-
-  <a href="mailto:info@abercare.net" class="button" data-i18n="contactButton">
-    CONTACT ABERCARE ↗
-  </a>
-
-  <div class="contact-details">
-    <p>
-      <a class="social-link" href="mailto:info@abercare.net">
-        Email: info@abercare.net ↗
-      </a>
-    </p>
-
-    <p>
-      <a class="social-link" href="https://www.instagram.com/abercare.official/" target="_blank" rel="noopener noreferrer">
-        Instagram: @abercare.official ↗
-      </a>
-    </p>
-
-    <p data-i18n="location">Pristina, Kosovo</p>
+  <div class="language">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <span aria-hidden="true">|</span>
+    <button type="button" class="lang-btn" data-lang="sq">SQ</button>
   </div>
-</section>
-
-      </a>
-     <p>
-  <a class="social-link" href="https://www.instagram.com/abercare.official/" target="_blank" rel="noopener noreferrer">
-    Instagram: @abercare.official ↗
-  </a>
-</p>
-<p data-i18n="location">Pristina, Kosovo</p>
-    </section>
-  </main>
-
-  <footer data-i18n="footer">
-    © 2026 ABERCARE. ALL RIGHTS RESERVED.
-  </footer>
-
-  <script>
-    const translations = {
-      en: {
-        home: "Home",
-        productsNav: "Our Products",
-        aboutNav: "About Us",
-        contactNav: "Contact",
-        heroEyebrow: "EVERYWHERE CARE",
-        heroTitle: 'CARE BEYOND<br /><span>EVERYWHERE.</span>',
-        heroText: "A clean feeling. Wherever life takes you. Discover the ABERCARE approach to everyday care.",
-        discover: "DISCOVER MORE ↗",
-        heroBottom: "PREMIUM CARE &nbsp; · &nbsp; EVERYDAY COMFORT",
-        collection: "OUR COLLECTION",
-        productsTitle: 'Everyday care, <span>reimagined.</span>',
-        productName: "Premium Single-Use Wet Wipes",
-        productText: "Convenient individual sachets designed for freshness and care on the go.",
-        standard: "THE ABERCARE STANDARD",
-        aboutTitle: "Care is in every detail.",
-        aboutText: "ABERCARE is a care brand built around quality, convenience and a clean feeling wherever you go.",
-        getInTouch: "GET IN TOUCH",
-        contactTitle: "Let's connect.",
-        contactButton: "CONTACT ABERCARE ↗",
-        location: "Pristina, Kosovo",
-        footer: "© 2026 ABERCARE. ALL RIGHTS RESERVED."
-      },
-      sq: {
-        home: "Ballina",
-        productsNav: "Produktet Tona",
-        aboutNav: "Rreth Nesh",
-        contactNav: "Kontakti",
-        heroEyebrow: "KUJDES KUDO",
-        heroTitle: 'KUJDES PA<br /><span>KUFIZIME.</span>',
-        heroText: "Ndjesia e pastërtisë, kudo që ju çon jeta. Zbuloni qasjen e ABERCARE ndaj kujdesit të përditshëm.",
-        discover: "ZBULONI MË SHUMË ↗",
-        heroBottom: "KUJDES PREMIUM &nbsp; · &nbsp; REHATI E PËRDITSHME",
-        collection: "KOLEKSIONI YNË",
-        productsTitle: 'Kujdesi i përditshëm, <span>në një mënyrë të re.</span>',
-        productName: "Peceta të Lagura Premium për Përdorim Njëherësh",
-        productText: "Paketim individual dhe praktik, i krijuar për freski dhe kujdes kudo që jeni.",
-        standard: "STANDARDI ABERCARE",
-        aboutTitle: "Kujdesi qëndron në çdo detaj.",
-        aboutText: "ABERCARE është një markë e kujdesit e ndërtuar mbi cilësinë, prakticitetin dhe ndjesinë e pastërtisë, kudo që shkoni.",
-        getInTouch: "NA KONTAKTONI",
-        contactTitle: "Le të lidhemi.",
-        contactButton: "KONTAKTONI ABERCARE ↗",
-        location: "Prishtinë, Kosovë",
-        footer: "© 2026 ABERCARE. TË GJITHA TË DREJTAT E REZERVUARA."
-      }
-    };
-
-    function setLanguage(lang) {
-      const selected = translations[lang] ? lang : "en";
-
-      document.documentElement.lang = selected;
-
-      document.querySelectorAll("[data-i18n]").forEach((element) => {
-        const key = element.dataset.i18n;
-        if (translations[selected][key]) {
-          element.innerHTML = translations[selected][key];
-        }
-      });
-
-      document.querySelectorAll(".lang-btn").forEach((button) => {
-        const active = button.dataset.lang === selected;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
-
-      localStorage.setItem("abercare-language", selected);
-    }
-
-    document.querySelectorAll(".lang-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-      });
-    });
-
-    const savedLanguage = localStorage.getItem("abercare-language");
-    setLanguage(savedLanguage || "en");
-  </script>
-</body>
-</html>
+</header>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-:global(*) {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:global(html) {
-  scroll-behavior: smooth;
-}
-
-:global(body) {
-  background: #090909;
-  color: #fff;
-  font-family: 'Inter', Arial, sans-serif;
-}
-
-header {
-  min-height: 90px;
-  padding: 20px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #090909;
-  border-bottom: 1px solid rgba(212,175,55,.25);
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: 50;
-  letter-spacing: 3px;
-  color: white;
-  text-decoration: none;
-}
-
-.logo span, .eyebrow {
-  color: #D4AF37;
-}
-
-nav {
-  display: flex;
-  gap: 32px;
-}
-
-nav a {
-  color: #eee;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-nav a:hover {
-  color: #D4AF37;
-}
-
-.language {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #D4AF37;
-  font-size: 13px;
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: #aaa;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 8px 3px;
-}
-
-.lang-btn.active,
-.lang-btn:hover {
-  color: #D4AF37;
-}
-
-.hero {
-  min-height: 760px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 100px 10%;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12)),
-    url('/abercare-background.png') center / cover no-repeat;
-}
-
-.hero-content {
-  max-width: 750px;
-}
-
-.eyebrow {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 5px;
-}
-
-.hero h1 {
-  font-size: clamp(44px, 7vw, 86px);
-  line-height: 1.12;
-  margin: 30px 0;
-  letter-spacing: -3px;
-}
-
-.hero h1 span, .products h2 span {
-  color: #D4AF37;
-}
-
-.hero p {
-  max-width: 520px;
-  color: #ddd;
-  line-height: 1.9;
-  font-size: 17px;
-  margin-bottom: 35px;
-}
-
-.button {
-  display: inline-block;
-  padding: 17px 30px;
-  background: #D4AF37;
-  color: #090909;
-  border-radius: 3px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-decoration: none;
-  transition: .3s;
-}
-
-.button:hover {
-  background: #fff;
-  transform: translateY(-3px);
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 35px;
-  left: 10%;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #d4af37;
-}
-
-.products, .about, .contact {
-  padding: 110px 10%;
-  text-align: center;
-}
-
-.products h2, .about h2, .contact h2 {
-  font-size: clamp(32px, 5vw, 52px);
-  margin: 25px 0 45px;
-}
-
-.product-card {
-  max-width: 550px;
-  margin: auto;
-  padding: 50px 35px;
-  border: 1px solid rgba(212,175,55,.35);
-  background: linear-gradient(145deg,#181818,#0c0c0c);
-}
-
-.product-symbol {
-  font-size: 65px;
-  color: #D4AF37;
-  margin-bottom: 20px;
-}
-
-.product-card h3 {
-  color: #D4AF37;
-  margin-bottom: 20px;
-}
-
-.product-card p, .about p {
-  color: #bbb;
-  line-height: 1.9;
-}
-
-.about {
-  background: #111;
-}
-
-.about p {
-  max-width: 700px;
-  margin: auto;
-}
-
-.contact .button {
-  margin-bottom: 30px;
-}
-
-.contact p {
-  color: #bbb;
-  line-height: 2;
-}
-
-footer {
-  text-align: center;
-  padding: 35px;
-  border-top: 1px solid rgba(212,175,55,.25);
-  color: #888;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-@media(max-width:768px) {
   header {
-    flex-wrap: wrap;
-    gap: 20px;
+    min-height: 72px;
+    padding: 16px 8%;
+    display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 36px;
+    background: #090909;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
   }
 
   nav {
-    width: 100%;
+    display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 32px;
   }
 
-  .hero {
-    min-height: 650px;
-    padding: 70px 7%;
-    background-position: center;
+  nav a {
+    color: #eee;
+    font-size: 13px;
+    text-decoration: none;
   }
 
-  .hero h1 {
-    letter-spacing: -1px;
+  nav a:hover,
+  .lang-btn:hover,
+  .lang-btn.active {
+    color: #d4af37;
   }
 
-  .products, .about, .contact {
-    padding: 75px 7%;
+  .language {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #d4af37;
+    font-size: 13px;
   }
-}
+
+  .lang-btn {
+    padding: 8px 3px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    nav {
+      gap: 16px;
+    }
+  }
 </style>
+
+<script>
+  const translations = {
+    en: {
+      home: "Home",
+      productsNav: "Our Products",
+      aboutNav: "About Us",
+      contactNav: "Contact",
+    },
+    sq: {
+      home: "Ballina",
+      productsNav: "Produktet Tona",
+      aboutNav: "Rreth Nesh",
+      contactNav: "Kontakti",
+    },
+  };
+
+  function setLanguage(lang: "en" | "sq") {
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n as keyof (typeof translations)["en"];
+      element.textContent = translations[lang][key];
+    });
+
+    document.querySelectorAll<HTMLButtonElement>(".lang-btn").forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    localStorage.setItem("abercare-language", lang);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".lang-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.lang as "en" | "sq");
+    });
+  });
+
+  const savedLanguage = localStorage.getItem("abercare-language");
+  setLanguage(savedLanguage === "sq" ? "sq" : "en");
+</script>

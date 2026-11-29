@@ -187,9 +187,6 @@ header {
   padding: 16px 8%;
 }
 
-  }
-}
-
 /* Menü sekmeleri */
 nav {
   display: flex;
@@ -213,11 +210,6 @@ nav {
     gap: 16px;
   }
 
-
-}
-  }
-  }
-
   .language {
     margin-left: auto;
   }
@@ -229,16 +221,11 @@ nav {
     flex-wrap: wrap;
     gap: 16px;
   }
-}
-
+	
 .social-link:hover {
   color: #fff;
 }
-
-  }
-/>
-}
-}
+	
 /* Üst menü hizalaması */
 header {
   display: grid;
@@ -281,5 +268,4 @@ nav {
     flex-wrap: wrap;
     gap: 16px;
   }
-
 

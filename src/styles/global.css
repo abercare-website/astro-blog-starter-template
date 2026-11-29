@@ -167,3 +167,13 @@ hr {
   min-height: 650px;
   color: white;
 }
+/* ABERCARE Instagram link */
+.social-link {
+  color: #D4AF37;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.social-link:hover {
+  color: #fff;
+}

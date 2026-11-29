@@ -1,221 +1,303 @@
+
 ---
 ---
 
-<div class="logo">
-  <img src="/logo.jpeg" alt="ABERCARE Logo" />
-</div>
-
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Inter, Arial, sans-serif;
-}
-
-body{
-background:#0A0A0A;
-color:#fff;
-}
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:25px 8%;
-border-bottom:1px solid rgba(212,175,55,.3);
-}
-
-.logo img{
-height:120px;
-width:auto;
-display:block;
-}
-
-nav{
-display:flex;
-gap:20px;
-align-items:center;
-}
-
-nav a{
-text-decoration:none;
-color:white;
-}
-
-.lang{
-color:#D4AF37;
-font-weight:bold;
-}
-
-.hero{
-height:90vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-}
-
-.hero h1{
-font-size:64px;
-color:#D4AF37;
-margin-bottom:20px;
-}
-
-.hero p{
-max-width:700px;
-font-size:20px;
-margin-bottom:30px;
-line-height:1.8;
-}
-
-.button{
-background:#D4AF37;
-color:black;
-padding:16px 35px;
-border-radius:40px;
-font-weight:bold;
-text-decoration:none;
-}
-
-section{
-padding:90px 8%;
-}
-
-.section-title{
-font-size:42px;
-text-align:center;
-margin-bottom:40px;
-color:#D4AF37;
-}
-
-.products{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:25px;
-}
-
-.card{
-background:#141414;
-border:1px solid rgba(212,175,55,.4);
-border-radius:20px;
-padding:30px;
-}
-
-.card h3{
-color:#D4AF37;
-margin-bottom:15px;
-}
-
-.about{
-max-width:900px;
-margin:auto;
-text-align:center;
-line-height:1.9;
-}
-
-.contact{
-text-align:center;
-line-height:2;
-}
-
-footer{
-text-align:center;
-padding:40px;
-border-top:1px solid rgba(212,175,55,.3);
-}
-
-@media(max-width:768px){
-
-header{
-flex-direction:column;
-gap:15px;
-}
-
-.hero h1{
-font-size:42px;
-}
-
-nav{
-font-size:14px;
-gap:10px;
-}
-
-}
-</style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ABERCARE – Premium care, wherever life takes you." />
+  <title>ABERCARE | Premium Everyday Care</title>
 </head>
 
 <body>
+  <header>
+    <a class="logo" href="#home">ABER<span>CARE</span></a>
 
-<header>
-<div class="logo">ABERCARE</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Our Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
-<span class="lang">EN | AL</span>
-</nav>
-</header>
+    <a class="language" href="#contact">EN / AL</a>
+  </header>
 
-<section class="hero" id="home">
-<h1>Premium Care. Trusted Quality.</h1>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">EVERYWHERE CARE</span>
 
-<p>
-ABERCARE delivers premium healthcare and care products designed for quality, comfort and wellbeing.
-</p>
+        <h1>CARE BEYOND<br /><span>EVERYWHERE.</span></h1>
 
-<a href="#products" class="button">
-Explore Products
-</a>
-</section>
+        <p>
+          A clean feeling. Wherever life takes you.
+          Discover the ABERCARE approach to everyday care.
+        </p>
 
-<section id="products">
-<h2 class="section-title">Our Products</h2>
+        <a href="#products" class="button">DISCOVER MORE ↗</a>
+      </div>
 
-<div class="products">
+      <div class="hero-bottom">
+        PREMIUM CARE &nbsp; · &nbsp; EVERYDAY COMFORT
+      </div>
+    </section>
 
-<div class="card">
-<h3>Premium Care Solutions</h3>
-<p>High quality healthcare products for modern care needs.</p>
-</div>
+    <section class="products" id="products">
+      <span class="eyebrow">OUR COLLECTION</span>
+      <h2>Everyday care, <span>reimagined.</span></h2>
 
-<div class="card">
-<h3>Healthcare Accessories</h3>
-<p>Reliable and professional healthcare accessories.</p>
-</div>
+      <div class="product-card">
+        <div class="product-symbol">A</div>
+        <h3>Premium Single-Use Wet Wipes</h3>
+        <p>
+          Convenient individual sachets designed
+          for freshness and care on the go.
+        </p>
+      </div>
+    </section>
 
-<div class="card">
-<h3>Daily Care Essentials</h3>
-<p>Practical products supporting everyday wellbeing.</p>
-</div>
+    <section class="about" id="about">
+      <span class="eyebrow">THE ABERCARE STANDARD</span>
+      <h2>Care is in every detail.</h2>
+      <p>
+        ABERCARE is a care brand built around quality,
+        convenience and a clean feeling wherever you go.
+      </p>
+    </section>
 
-</div>
-</section>
+    <section class="contact" id="contact">
+      <span class="eyebrow">GET IN TOUCH</span>
+      <h2>Let's connect.</h2>
+      <a href="mailto:info@abercare.net" class="button">
+        CONTACT ABERCARE ↗
+      </a>
+      <p>info@abercare.net</p>
+      <p>Pristina, Kosovo</p>
+    </section>
+  </main>
 
-<section id="about">
-<h2 class="section-title">About Us</h2>
-
-<div class="about">
-ABERCARE is committed to delivering premium care solutions with a strong focus on quality, reliability and customer satisfaction.
-</div>
-</section>
-
-<section id="contact">
-<h2 class="section-title">Contact</h2>
-
-<div class="contact">
-<p>info@abercare.net</p>
-<p>Kosovo</p>
-</div>
-</section>
-
-<footer>
-© 2026 ABERCARE. All Rights Reserved.
-</footer>
-
+  <footer>
+    © 2026 ABERCARE. ALL RIGHTS RESERVED.
+  </footer>
 </body>
 </html>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:global(*) {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:global(html) {
+  scroll-behavior: smooth;
+}
+
+:global(body) {
+  background: #090909;
+  color: #fff;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+header {
+  min-height: 90px;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090909;
+  border-bottom: 1px solid rgba(212,175,55,.25);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span, .eyebrow {
+  color: #D4AF37;
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a, .language {
+  color: #eee;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: #D4AF37;
+}
+
+.language {
+  color: #D4AF37;
+}
+
+.hero {
+  min-height: 760px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 100px 10%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.12)),
+    url('/abercare-background.png') center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 7vw, 86px);
+  line-height: 1.12;
+  margin: 30px 0;
+  letter-spacing: -3px;
+}
+
+.hero h1 span, .products h2 span {
+  color: #D4AF37;
+}
+
+.hero p {
+  max-width: 520px;
+  color: #ddd;
+  line-height: 1.9;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.button {
+  display: inline-block;
+  padding: 17px 30px;
+  background: #D4AF37;
+  color: #090909;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 10%;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d4af37;
+}
+
+.products, .about, .contact {
+  padding: 110px 10%;
+  text-align: center;
+}
+
+.products h2, .about h2, .contact h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 25px 0 45px;
+}
+
+.product-card {
+  max-width: 550px;
+  margin: auto;
+  padding: 50px 35px;
+  border: 1px solid rgba(212,175,55,.35);
+  background: linear-gradient(145deg,#181818,#0c0c0c);
+}
+
+.product-symbol {
+  font-size: 65px;
+  color: #D4AF37;
+  margin-bottom: 20px;
+}
+
+.product-card h3 {
+  color: #D4AF37;
+  margin-bottom: 20px;
+}
+
+.product-card p, .about p {
+  color: #bbb;
+  line-height: 1.9;
+}
+
+.about {
+  background: #111;
+}
+
+.about p {
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact .button {
+  margin-bottom: 30px;
+}
+
+.contact p {
+  color: #bbb;
+  line-height: 2;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  border-top: 1px solid rgba(212,175,55,.25);
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:768px) {
+  header {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero {
+    min-height: 650px;
+    padding: 70px 7%;
+    background-position: center;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .products, .about, .contact {
+    padding: 75px 7%;
+  }
+}
+</style>

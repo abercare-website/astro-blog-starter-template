@@ -215,10 +215,11 @@ nav {
     gap: 16px;
   }
 
-.logo img,
-  header a.logo img {
-    width: 25px !important;
-    max-width: 5px !important;
+header a.logo,
+header a.logo img,
+img[src$="logo.jpeg"] {
+  display: none !important;
+}
   }
   }
 

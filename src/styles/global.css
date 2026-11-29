@@ -243,10 +243,11 @@ nav {
 .social-link:hover {
   color: #fff;
 }
-<img
-  src="/logo.jpeg"
-  alt="ABERCARE Logo"
-  style="display:block; width:160px !important; height:48px !important; max-width:160px !important; object-fit:contain;"
+.logo img,
+  header a.logo img {
+    width: 50px !important;
+    max-width: 50px !important;
+  }
 />
 }
 }

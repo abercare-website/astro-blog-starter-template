@@ -319,4 +319,8 @@ header a.logo img {
   max-height: 18px !important;
   object-fit: contain !important;
 }
-}
+}.logo img,
+  header a.logo img {
+    width: 50px !important;
+    max-width: 50px !important;
+  }

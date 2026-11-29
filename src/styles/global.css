@@ -312,10 +312,12 @@ nav {
     flex-wrap: wrap;
     gap: 16px;
   }
-}header .logo img {
-  width: 160px !important;
-  height: 48px !important;
-  max-width: 160px !important;
-  max-height: 48px !important;
-  object-fit: contain;
+header a.logo img {
+  display: block !important;
+  width: 60px !important;
+  height: 18px !important;
+  max-width: 60px !important;
+  max-height: 18px !important;
+  object-fit: contain !important;
+}
 }

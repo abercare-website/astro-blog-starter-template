@@ -177,13 +177,7 @@ hr {
 .social-link:hover {
   color: #fff;
 }
-.logo img {
- .logo img {
-  width: 160px;  /* genişlik */
-  height: 48px;  /* yükseklik */
-  object-fit: contain;
-}
-}
+
 /* Üst menü hizalaması */
 header {
   display: grid;

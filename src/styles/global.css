@@ -189,11 +189,6 @@ header {
   padding: 16px 8%;
 }
 
-/* Logo boyutu */
-.logo img,
-  header a.logo img {
-    width: 25px !important;
-    max-width: 5px !important;
   }
 }
 

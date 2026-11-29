@@ -220,9 +220,11 @@ nav {
     gap: 16px;
   }
 
-  .logo img {
-    width: 90px;
-    height: 27px;
+.logo img,
+  header a.logo img {
+    width: 50px !important;
+    max-width: 50px !important;
+  }
   }
 
   .language {

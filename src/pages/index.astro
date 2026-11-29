@@ -15,43 +15,47 @@
     <a class="logo" href="#home">ABER<span>CARE</span></a>
 
     <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Our Products</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" data-i18n="home">Home</a>
+      <a href="#products" data-i18n="productsNav">Our Products</a>
+      <a href="#about" data-i18n="aboutNav">About Us</a>
+      <a href="#contact" data-i18n="contactNav">Contact</a>
     </nav>
 
-    <a class="language" href="#contact">EN / AL</a>
+    <div class="language">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <span>|</span>
+      <button type="button" class="lang-btn" data-lang="sq">SQ</button>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <span class="eyebrow">EVERYWHERE CARE</span>
+        <span class="eyebrow" data-i18n="heroEyebrow">EVERYWHERE CARE</span>
 
-        <h1>CARE BEYOND<br /><span>EVERYWHERE.</span></h1>
+        <h1 data-i18n="heroTitle">CARE BEYOND<br /><span>EVERYWHERE.</span></h1>
 
-        <p>
+        <p data-i18n="heroText">
           A clean feeling. Wherever life takes you.
           Discover the ABERCARE approach to everyday care.
         </p>
 
-        <a href="#products" class="button">DISCOVER MORE ↗</a>
+        <a href="#products" class="button" data-i18n="discover">DISCOVER MORE ↗</a>
       </div>
 
-      <div class="hero-bottom">
+      <div class="hero-bottom" data-i18n="heroBottom">
         PREMIUM CARE &nbsp; · &nbsp; EVERYDAY COMFORT
       </div>
     </section>
 
     <section class="products" id="products">
-      <span class="eyebrow">OUR COLLECTION</span>
-      <h2>Everyday care, <span>reimagined.</span></h2>
+      <span class="eyebrow" data-i18n="collection">OUR COLLECTION</span>
+      <h2 data-i18n="productsTitle">Everyday care, <span>reimagined.</span></h2>
 
       <div class="product-card">
         <div class="product-symbol">A</div>
-        <h3>Premium Single-Use Wet Wipes</h3>
-        <p>
+        <h3 data-i18n="productName">Premium Single-Use Wet Wipes</h3>
+        <p data-i18n="productText">
           Convenient individual sachets designed
           for freshness and care on the go.
         </p>
@@ -59,28 +63,109 @@
     </section>
 
     <section class="about" id="about">
-      <span class="eyebrow">THE ABERCARE STANDARD</span>
-      <h2>Care is in every detail.</h2>
-      <p>
+      <span class="eyebrow" data-i18n="standard">THE ABERCARE STANDARD</span>
+      <h2 data-i18n="aboutTitle">Care is in every detail.</h2>
+      <p data-i18n="aboutText">
         ABERCARE is a care brand built around quality,
         convenience and a clean feeling wherever you go.
       </p>
     </section>
 
     <section class="contact" id="contact">
-      <span class="eyebrow">GET IN TOUCH</span>
-      <h2>Let's connect.</h2>
-      <a href="mailto:info@abercare.net" class="button">
+      <span class="eyebrow" data-i18n="getInTouch">GET IN TOUCH</span>
+      <h2 data-i18n="contactTitle">Let's connect.</h2>
+      <a href="mailto:info@abercare.net" class="button" data-i18n="contactButton">
         CONTACT ABERCARE ↗
       </a>
       <p>info@abercare.net</p>
-      <p>Pristina, Kosovo</p>
+      <p data-i18n="location">Pristina, Kosovo</p>
     </section>
   </main>
 
-  <footer>
+  <footer data-i18n="footer">
     © 2026 ABERCARE. ALL RIGHTS RESERVED.
   </footer>
+
+  <script>
+    const translations = {
+      en: {
+        home: "Home",
+        productsNav: "Our Products",
+        aboutNav: "About Us",
+        contactNav: "Contact",
+        heroEyebrow: "EVERYWHERE CARE",
+        heroTitle: 'CARE BEYOND<br /><span>EVERYWHERE.</span>',
+        heroText: "A clean feeling. Wherever life takes you. Discover the ABERCARE approach to everyday care.",
+        discover: "DISCOVER MORE ↗",
+        heroBottom: "PREMIUM CARE &nbsp; · &nbsp; EVERYDAY COMFORT",
+        collection: "OUR COLLECTION",
+        productsTitle: 'Everyday care, <span>reimagined.</span>',
+        productName: "Premium Single-Use Wet Wipes",
+        productText: "Convenient individual sachets designed for freshness and care on the go.",
+        standard: "THE ABERCARE STANDARD",
+        aboutTitle: "Care is in every detail.",
+        aboutText: "ABERCARE is a care brand built around quality, convenience and a clean feeling wherever you go.",
+        getInTouch: "GET IN TOUCH",
+        contactTitle: "Let's connect.",
+        contactButton: "CONTACT ABERCARE ↗",
+        location: "Pristina, Kosovo",
+        footer: "© 2026 ABERCARE. ALL RIGHTS RESERVED."
+      },
+      sq: {
+        home: "Ballina",
+        productsNav: "Produktet Tona",
+        aboutNav: "Rreth Nesh",
+        contactNav: "Kontakti",
+        heroEyebrow: "KUJDES KUDO",
+        heroTitle: 'KUJDES PA<br /><span>KUFIZIME.</span>',
+        heroText: "Ndjesia e pastërtisë, kudo që ju çon jeta. Zbuloni qasjen e ABERCARE ndaj kujdesit të përditshëm.",
+        discover: "ZBULONI MË SHUMË ↗",
+        heroBottom: "KUJDES PREMIUM &nbsp; · &nbsp; REHATI E PËRDITSHME",
+        collection: "KOLEKSIONI YNË",
+        productsTitle: 'Kujdesi i përditshëm, <span>në një mënyrë të re.</span>',
+        productName: "Peceta të Lagura Premium për Përdorim Njëherësh",
+        productText: "Paketim individual dhe praktik, i krijuar për freski dhe kujdes kudo që jeni.",
+        standard: "STANDARDI ABERCARE",
+        aboutTitle: "Kujdesi qëndron në çdo detaj.",
+        aboutText: "ABERCARE është një markë e kujdesit e ndërtuar mbi cilësinë, prakticitetin dhe ndjesinë e pastërtisë, kudo që shkoni.",
+        getInTouch: "NA KONTAKTONI",
+        contactTitle: "Le të lidhemi.",
+        contactButton: "KONTAKTONI ABERCARE ↗",
+        location: "Prishtinë, Kosovë",
+        footer: "© 2026 ABERCARE. TË GJITHA TË DREJTAT E REZERVUARA."
+      }
+    };
+
+    function setLanguage(lang) {
+      const selected = translations[lang] ? lang : "en";
+
+      document.documentElement.lang = selected;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (translations[selected][key]) {
+          element.innerHTML = translations[selected][key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((button) => {
+        const active = button.dataset.lang === selected;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+
+      localStorage.setItem("abercare-language", selected);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    const savedLanguage = localStorage.getItem("abercare-language");
+    setLanguage(savedLanguage || "en");
+  </script>
 </body>
 </html>
 
@@ -130,7 +215,7 @@ nav {
   gap: 32px;
 }
 
-nav a, .language {
+nav a {
   color: #eee;
   text-decoration: none;
   font-size: 13px;
@@ -141,6 +226,26 @@ nav a:hover {
 }
 
 .language {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #D4AF37;
+  font-size: 13px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 8px 3px;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
   color: #D4AF37;
 }
 

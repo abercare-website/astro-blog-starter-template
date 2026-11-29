@@ -209,6 +209,12 @@ header {
   gap: 28px;
   padding: 16px 8%;
 }
+header img {
+  width: 130px;
+  height: auto;
+  max-height: 65px;
+  object-fit: contain;
+}
 
 /* Navigation links */
 

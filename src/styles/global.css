@@ -314,16 +314,7 @@ nav {
     flex-wrap: wrap;
     gap: 16px;
   }
-header a.logo img {
-  display: block !important;
-  width: 60px !important;
-  height: 18px !important;
-  max-width: 60px !important;
-  max-height: 18px !important;
-  object-fit: contain !important;
 }
-}.logo img,
-  header a.logo img {
-    width: 50px !important;
-    max-width: 50px !important;
-  }
+header .logo {
+  display: none !important;
+}

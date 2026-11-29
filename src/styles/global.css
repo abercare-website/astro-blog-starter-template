@@ -313,4 +313,8 @@ nav {
 }
 header .logo {
   display: none !important;
+}header a.logo,
+header a.logo img,
+img[src$="logo.jpeg"] {
+  display: none !important;
 }

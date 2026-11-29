@@ -177,11 +177,11 @@ hr {
 .social-link:hover {
   color: #fff;
 }
-.logo img {
- .logo img {
-  width: 160px;  /* genişlik */
-  height: 48px;  /* yükseklik */
-  object-fit: contain;
+<img
+  src="/logo.jpeg"
+  alt="ABERCARE Logo"
+  style="display:block; width:160px !important; height:48px !important; max-width:160px !important; object-fit:contain;"
+/>
 }
 }
 /* Üst menü hizalaması */

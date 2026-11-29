@@ -192,8 +192,8 @@ header {
 /* Logo boyutu */
 .logo img {
   display: block;
-  width: 100px;
-  height: 30px;
+  width: 60px;
+  height: 18px;
   object-fit: contain;
   object-position: left center;
 }

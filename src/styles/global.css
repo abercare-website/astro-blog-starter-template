@@ -178,10 +178,11 @@ hr {
   color: #fff;
 }
 .logo img {
-  display: block;
-  height: 48px;
-  width: auto;
+ .logo img {
+  width: 160px;  /* genişlik */
+  height: 48px;  /* yükseklik */
   object-fit: contain;
+}
 }
 /* Üst menü hizalaması */
 header {

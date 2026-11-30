@@ -178,81 +178,8 @@ hr {
   color: #fff;
 }
 .logo img {
- .logo img {
-  width: 160px;  /* genişlik */
-  height: 48px;  /* yükseklik */
-  object-fit: contain;
-}
-}
-/* Üst menü hizalaması */
-header {
-  display: grid;
-  grid-template-columns: minmax(150px, 1fr) auto minmax(90px, 1fr);
-  align-items: center;
-  gap: 28px;
-  padding: 16px 8%;
-}
-
-/* Logo görselini sınırla */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  min-width: 0;
-}
-
-.logo img {
   display: block;
-  width: 60px;
-  height: 18px;
-  object-fit: contain;
-  object-position: left center;
-}
-
-/* Sekmeleri ortala */
-nav {
-  display: flex;
-  justify-self: center;
-  gap: 32px;
-}
-
-/* Dil seçimini sağda tut */
-.language {
-  display: flex;
-  justify-self: end;
-  align-items: center;
-  gap: 9px;
-}
-
-/* Dar ekranlarda menüyü alta al ve ortala */
-@media (max-width: 900px) {
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .logo img {
-    width: 140px;
-    height: 42px;
-  }
-
-  .language {
-    margin-left: auto;
-  }
-
-  nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-}header .logo img {
-  width: 160px !important;
-  height: 48px !important;
-  max-width: 160px !important;
-  max-height: 48px !important;
+  height: 48px;
+  width: auto;
   object-fit: contain;
 }

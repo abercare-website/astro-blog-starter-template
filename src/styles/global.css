@@ -243,7 +243,8 @@ nav {
     flex-wrap: wrap;
     gap: 16px;
   }
-}header .logo img {
+}
+header .logo img {
   width: 160px !important;
   height: 48px !important;
   max-width: 160px !important;

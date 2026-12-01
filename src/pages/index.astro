@@ -1,3 +1,4 @@
+
 ---
 import BaseHead from "../components/BaseHead.astro";
 ---
@@ -13,105 +14,584 @@ import BaseHead from "../components/BaseHead.astro";
       <nav aria-label="Main navigation">
         <a href="#home" data-i18n="home">Home</a>
         <a href="#products" data-i18n="productsNav">Our products</a>
+        <a href="#packaging" data-i18n="packagingNav">Packaging options</a>
         <a href="#about" data-i18n="aboutNav">Our standard</a>
         <a href="#contact" data-i18n="contactNav">Contact</a>
       </nav>
       <div class="language" aria-label="Language">
         <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <span aria-hidden="true">/</span>
+        <span>/</span>
         <button type="button" class="lang-btn" data-lang="sq" aria-pressed="false">SQ</button>
       </div>
     </header>
 
     <main>
       <section class="hero" id="home">
-        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-grain"></div>
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">EVERYWHERE CARE</span></span>
           <h1 data-i18n="heroTitle">A little care.<br /><em>Goes everywhere.</em></h1>
           <p data-i18n="heroText">Everyday essentials, thoughtfully made for wherever the day takes you.</p>
-          <a class="button button-light" href="#products"><span data-i18n="discover">Meet the collection</span><span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#products"><span data-i18n="discover">Meet the collection</span><span>↗</span></a>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="hero-sachet"><span class="foil-line"></span><span class="sachet-brand">ABER<br />CARE</span><span class="sachet-mark">EVERYWHERE<br />CARE</span><span class="sachet-label">SINGLE-USE<br />WET WIPE</span><span class="sachet-glint"></span></div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-sachet">
+            <span class="foil-line"></span>
+            <span class="sachet-brand">ABER<br />CARE</span>
+            <span class="sachet-mark">EVERYWHERE<br />CARE</span>
+            <span class="sachet-label">SINGLE-USE<br />WET WIPE</span>
+            <span class="sachet-glint"></span>
+          </div>
           <span class="hero-caption">CARE, CLOSE AT HAND <b>✳</b> 01 / 01</span>
           <span class="hero-stamp">A<br />C</span>
         </div>
-        <div class="hero-foot"><span data-i18n="heroBottom">PREMIUM CARE · EVERYDAY COMFORT</span><a href="#products" aria-label="Scroll to products">↓</a><span>42°39′N &nbsp; 21°09′E</span></div>
+        <div class="hero-foot">
+          <span data-i18n="heroBottom">PREMIUM CARE · EVERYDAY COMFORT</span>
+          <a href="#products">↓</a>
+          <span>42°39′N &nbsp; 21°09′E</span>
+        </div>
       </section>
 
       <section class="products section-wrap" id="products">
-        <div class="section-top"><span class="eyebrow dark-eyebrow" data-i18n="collection">THE ABERCARE EDIT</span><span class="section-index">01 — 01</span></div>
-        <div class="product-heading"><h2 data-i18n="productsTitle">Everyday care,<br /><em>made effortless.</em></h2><p data-i18n="productsIntro">Small essentials. A fresher feeling. Ready whenever you are.</p></div>
-        <button class="product-card" type="button" id="open-product" aria-haspopup="dialog" aria-controls="product-dialog">
-          <span class="card-visual" aria-hidden="true"><span class="card-glow"></span><span class="product-sachet"><span class="foil-line"></span><span class="sachet-brand">ABER<br />CARE</span><span class="sachet-mark">EVERYWHERE<br />CARE</span><span class="sachet-label">SINGLE-USE<br />WET WIPE</span><span class="sachet-glint"></span></span><span class="card-sparkle">✳</span><span class="card-note">01 / EVERYDAY</span></span>
-          <span class="card-info"><span class="card-title"><span><small data-i18n="productCategory">EVERYDAY ESSENTIAL</small><strong data-i18n="productName">Premium Single-Use Wet Wipes</strong></span><span class="round-arrow" aria-hidden="true">↗</span></span><span class="card-description" data-i18n="productText">Individually wrapped for a quick refresh, wherever the day takes you.</span><span class="card-link" data-i18n="viewProduct">Discover the product <span aria-hidden="true">⟶</span></span></span>
-        </button>
+        <div class="section-top">
+          <span class="eyebrow dark-eyebrow" data-i18n="collection">THE ABERCARE EDIT</span>
+          <span class="section-index">01 — 02</span>
+        </div>
+
+        <div class="product-heading">
+          <h2 data-i18n="productsTitle">Everyday care,<br /><em>made effortless.</em></h2>
+          <p data-i18n="productsIntro">Small essentials. A fresher feeling. Ready whenever you are.</p>
+        </div>
+
+        <div class="product-grid">
+          <button class="product-card" type="button" data-product="lemon" aria-haspopup="dialog" aria-controls="product-dialog">
+            <span class="card-visual lemon-visual">
+              <span class="card-glow"></span>
+              <span class="product-sachet lemon-sachet">
+                <span class="foil-line"></span>
+                <span class="sachet-brand">ABER<br />CARE</span>
+                <span class="sachet-mark">LEMON<br />FRESH</span>
+                <span class="sachet-label">SINGLE-USE<br />WET WIPE</span>
+                <span class="sachet-glint"></span>
+              </span>
+              <span class="card-sparkle">✳</span>
+              <span class="card-note">01 / LEMON FRESH</span>
+            </span>
+            <span class="card-info">
+              <span class="card-title">
+                <span>
+                  <small data-i18n="lemonCategory">LEMON SCENTED</small>
+                  <strong>Lemon Fresh</strong>
+                </span>
+                <span class="round-arrow">↗</span>
+              </span>
+              <span class="card-description" data-i18n="lemonText">A refreshing lemon-scented wipe for everyday moments.</span>
+              <span class="card-link"><span data-i18n="viewProduct">Discover the product</span><span>⟶</span></span>
+            </span>
+          </button>
+
+          <button class="product-card" type="button" data-product="pure" aria-haspopup="dialog" aria-controls="product-dialog">
+            <span class="card-visual pure-visual">
+              <span class="card-glow"></span>
+              <span class="product-sachet pure-sachet">
+                <span class="foil-line"></span>
+                <span class="sachet-brand">ABER<br />CARE</span>
+                <span class="sachet-mark">PURE<br />CARE</span>
+                <span class="sachet-label">SINGLE-USE<br />WET WIPE</span>
+                <span class="sachet-glint"></span>
+              </span>
+              <span class="card-sparkle">✳</span>
+              <span class="card-note">02 / PURE CARE</span>
+            </span>
+            <span class="card-info">
+              <span class="card-title">
+                <span>
+                  <small data-i18n="pureCategory">FRAGRANCE FREE</small>
+                  <strong>Pure Care</strong>
+                </span>
+                <span class="round-arrow">↗</span>
+              </span>
+              <span class="card-description" data-i18n="pureText">A fragrance-free option for a simple, fresh feeling.</span>
+              <span class="card-link"><span data-i18n="viewProduct">Discover the product</span><span>⟶</span></span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="packaging section-wrap" id="packaging">
+        <div class="section-top">
+          <span class="eyebrow dark-eyebrow" data-i18n="packagingEyebrow">YOUR BRAND, YOUR WAY</span>
+          <span class="section-index">02 — 02</span>
+        </div>
+        <div class="product-heading">
+          <h2 data-i18n="packagingTitle">More than a wipe.<br /><em>A branding opportunity.</em></h2>
+          <p data-i18n="packagingIntro">Flexible packaging concepts for businesses, brands and everyday experiences.</p>
+        </div>
+
+        <div class="packaging-grid">
+          <article class="packaging-card">
+            <div class="pack-preview">
+              <div class="preview-sachet">
+                <strong>ABER<br />CARE</strong>
+                <span>EVERYWHERE CARE</span>
+                <small>SINGLE-USE WET WIPE</small>
+              </div>
+            </div>
+            <div class="pack-copy">
+              <small data-i18n="packOneTag">OPTION 01</small>
+              <h3 data-i18n="packOneTitle">ABERCARE Signature</h3>
+              <p data-i18n="packOneText">A consistent ABERCARE design on both sides of the sachet.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="pack-preview">
+              <div class="preview-sachet split-sachet">
+                <strong>ABER<br />CARE</strong>
+                <span>EVERYWHERE CARE</span>
+                <small>SINGLE-USE WET WIPE</small>
+              </div>
+            </div>
+            <div class="pack-copy">
+              <small data-i18n="packTwoTag">OPTION 02</small>
+              <h3 data-i18n="packTwoTitle">Business Personalisation</h3>
+              <p data-i18n="packTwoText">ABERCARE on one side, your business logo and details on the other.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="pack-preview">
+              <div class="preview-sachet ad-sachet">
+                <strong>ABER<br />CARE</strong>
+                <span>YOUR AD HERE</span>
+                <small>SINGLE-USE WET WIPE</small>
+              </div>
+            </div>
+            <div class="pack-copy">
+              <small data-i18n="packThreeTag">OPTION 03</small>
+              <h3 data-i18n="packThreeTitle">Advertising Partnership</h3>
+              <p data-i18n="packThreeText">ABERCARE on one side, a partner brand's promotional message on the other.</p>
+            </div>
+          </article>
+
+          <article class="packaging-card">
+            <div class="pack-preview">
+              <div class="preview-sachet custom-sachet">
+                <strong>YOUR<br />BRAND</strong>
+                <span>YOUR DESIGN</span>
+                <small>PERSONALISED WET WIPE</small>
+              </div>
+            </div>
+            <div class="pack-copy">
+              <small data-i18n="packFourTag">OPTION 04</small>
+              <h3 data-i18n="packFourTitle">Fully Customised</h3>
+              <p data-i18n="packFourText">A packaging concept designed around your own brand identity.</p>
+            </div>
+          </article>
+        </div>
+        <p class="packaging-note" data-i18n="packagingNote">Packaging concepts are subject to production capabilities, printing requirements and minimum order quantities.</p>
       </section>
 
       <section class="standard" id="about">
-        <div class="standard-mark" aria-hidden="true">A<span>✳</span></div>
-        <div><span class="eyebrow" data-i18n="standard">THE ABERCARE STANDARD</span><h2 data-i18n="aboutTitle">Thoughtful care,<br /><em>in every detail.</em></h2><p data-i18n="aboutText">ABERCARE brings quality and convenience together in everyday essentials designed to fit real life.</p></div>
-        <div class="standard-aside"><span>01</span><span class="aside-rule"></span><span data-i18n="asideText">MADE FOR THE MOMENTS<br />THAT MOVE WITH YOU</span></div>
+        <div class="standard-mark">A<span>✳</span></div>
+        <div>
+          <span class="eyebrow" data-i18n="standard">THE ABERCARE STANDARD</span>
+          <h2 data-i18n="aboutTitle">Thoughtful care,<br /><em>in every detail.</em></h2>
+          <p data-i18n="aboutText">ABERCARE brings quality and convenience together in everyday essentials designed to fit real life.</p>
+        </div>
+        <div class="standard-aside">
+          <span>01</span><span class="aside-rule"></span>
+          <span data-i18n="asideText">MADE FOR THE MOMENTS<br />THAT MOVE WITH YOU</span>
+        </div>
       </section>
 
       <section class="contact" id="contact">
-        <div class="contact-top"><span class="eyebrow dark-eyebrow" data-i18n="getInTouch">LET'S TALK</span><span class="section-index">02 — 02</span></div>
+        <div class="contact-top">
+          <span class="eyebrow dark-eyebrow" data-i18n="getInTouch">LET'S TALK</span>
+          <span class="section-index">03 — 03</span>
+        </div>
         <h2 data-i18n="contactTitle">Good things<br /><em>start with hello.</em></h2>
-        <a class="contact-email" href="mailto:info@abercare.net">info@abercare.net <span aria-hidden="true">↗</span></a>
-        <div class="contact-bottom"><a href="https://instagram.com/abercare" target="_blank" rel="noopener noreferrer" class="social-link">Instagram <span>@abercare</span> ↗</a><span data-i18n="location">Pristina, Kosovo</span></div>
+        <a class="contact-email" href="mailto:info@abercare.net">info@abercare.net <span>↗</span></a>
+        <div class="contact-bottom">
+          <a href="https://instagram.com/abercare.official" target="_blank" rel="noopener noreferrer" class="social-link">Instagram <span>@abercare.official</span> ↗</a>
+          <span data-i18n="location">Pristina, Kosovo</span>
+        </div>
       </section>
     </main>
 
-    <footer><a class="wordmark footer-mark" href="#home">ABER<span>CARE</span><i>®</i></a><span data-i18n="footer">© 2026 ABERCARE. ALL RIGHTS RESERVED.</span><a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a></footer>
+    <footer>
+      <a class="wordmark footer-mark" href="#home">ABER<span>CARE</span><i>®</i></a>
+      <span data-i18n="footer">© 2026 ABERCARE. ALL RIGHTS RESERVED.</span>
+      <a href="#home" class="back-top" data-i18n="backTop">BACK TO TOP ↑</a>
+    </footer>
 
     <dialog id="product-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Close product details">×</button>
-      <div class="dialog-visual" aria-hidden="true"><span class="dialog-halo"></span><span class="product-sachet dialog-sachet"><span class="foil-line"></span><span class="sachet-brand">ABER<br />CARE</span><span class="sachet-mark">EVERYWHERE<br />CARE</span><span class="sachet-label">SINGLE-USE<br />WET WIPE</span><span class="sachet-glint"></span></span></div>
-      <div class="dialog-copy"><span class="eyebrow dark-eyebrow" data-i18n="dialogEyebrow">EVERYDAY ESSENTIAL · 01</span><h2 id="dialog-title" data-i18n="dialogTitle">A fresh feeling,<br /><em>wherever you are.</em></h2><p data-i18n="dialogText">Meet the ABERCARE Premium Single-Use Wet Wipe: individually wrapped and easy to take along, for a quick refresh when you need one.</p><div class="detail-row"><span data-i18n="detailOne">INDIVIDUALLY WRAPPED</span><span data-i18n="detailTwo">READY TO TAKE ALONG</span><span data-i18n="detailThree">MADE FOR EVERYDAY</span></div><a class="button button-dark" href="mailto:info@abercare.net?subject=ABERCARE%20Wet%20Wipes"><span data-i18n="askProduct">Ask us about this product</span><span aria-hidden="true">↗</span></a></div>
+      <div class="dialog-visual">
+        <span class="dialog-halo"></span>
+        <span class="product-sachet dialog-sachet" id="dialog-sachet">
+          <span class="foil-line"></span>
+          <span class="sachet-brand">ABER<br />CARE</span>
+          <span class="sachet-mark" id="dialog-sachet-mark">LEMON<br />FRESH</span>
+          <span class="sachet-label">SINGLE-USE<br />WET WIPE</span>
+          <span class="sachet-glint"></span>
+        </span>
+      </div>
+      <div class="dialog-copy">
+        <span class="eyebrow dark-eyebrow" id="dialog-eyebrow">LEMON SCENTED · 01</span>
+        <h2 id="dialog-title">A fresh feeling,<br /><em>wherever you are.</em></h2>
+        <p id="dialog-text">Meet the ABERCARE Lemon Fresh wet wipe.</p>
+        <div class="detail-row">
+          <span id="detail-one">INDIVIDUALLY WRAPPED</span>
+          <span id="detail-two">READY TO TAKE ALONG</span>
+          <span id="detail-three">MADE FOR EVERYDAY</span>
+        </div>
+        <a class="button button-dark" id="dialog-email" href="mailto:info@abercare.net?subject=ABERCARE%20Wet%20Wipes">
+          <span data-i18n="askProduct">Ask us about this product</span><span>↗</span>
+        </a>
+      </div>
     </dialog>
   </body>
 </html>
 
 <style>
-  :global(*){box-sizing:border-box} :global(html){scroll-behavior:smooth;scroll-padding-top:90px} :global(body){margin:0;background:#f4f2ec;color:#161713;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased} :global(main){width:100%;max-width:none;margin:0;padding:0} :global(a){color:inherit} :global(button){font:inherit}
-  .site-header{height:82px;padding:0 7.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#11120f;color:#f5f3ec;border-bottom:1px solid rgba(222,193,127,.2);position:relative;z-index:2}.wordmark{font-size:17px;font-weight:800;letter-spacing:.13em;text-decoration:none;color:#f3f0e7;white-space:nowrap}.wordmark span{color:#d6b878}.wordmark i{font-size:8px;font-style:normal;vertical-align:top;margin-left:3px}.site-header nav{display:flex;gap:36px}.site-header nav a{text-decoration:none;color:#c9c8c1;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.site-header nav a:hover,.social-link:hover{color:#d6b878}.language{justify-self:end;display:flex;gap:10px;align-items:center;color:#6f7068;font-size:10px;letter-spacing:.13em}.lang-btn{padding:8px 0;border:0;background:none;color:#85867e;font-size:10px;letter-spacing:.12em;cursor:pointer}.lang-btn.active,.lang-btn:hover{color:#e1c88d}
-  .hero{min-height:635px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:#11120f;color:#f4f2ec;padding:76px 9.5% 82px}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 47%,rgba(199,165,99,.13),transparent 39%),linear-gradient(110deg,transparent 48%,rgba(255,255,255,.018) 48.1%,transparent 48.4%);pointer-events:none}.hero-grain{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");pointer-events:none}.hero-copy{align-self:center;position:relative;z-index:1;padding-bottom:16px}.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:.2em;color:#d8bd82}.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#d8bd82;box-shadow:0 0 12px #d8bd82}.hero h1,.product-heading h2,.standard h2,.contact h2,.dialog-copy h2{margin:26px 0 20px;font-size:clamp(43px,5vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.055em}.hero h1 em,.product-heading h2 em,.standard h2 em,.contact h2 em,.dialog-copy h2 em{font-family:Georgia,serif;font-weight:400;color:#d6b878}.hero-copy>p{max-width:360px;margin:0 0 30px;color:#b7b7ae;font-size:14px;line-height:1.8}.button{display:inline-flex;align-items:center;gap:36px;min-height:48px;padding:0 18px;text-decoration:none;text-transform:uppercase;font-size:9px;font-weight:700;letter-spacing:.13em;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button-light{background:#eee9dc;color:#191a16}.button-light:hover{background:#d6b878}.hero-art{position:relative;display:grid;place-items:center;min-height:410px;z-index:1}.orbit{position:absolute;border:1px solid rgba(212,184,124,.14);border-radius:50%;width:350px;height:350px}.orbit-two{width:450px;height:450px;border-color:rgba(212,184,124,.08)}.hero-sachet,.product-sachet{position:relative;width:178px;height:300px;border-radius:12px 12px 15px 15px;background:linear-gradient(106deg,#c9a86c 0%,#f1dfb4 15%,#d8bd84 27%,#f2e4c5 49%,#b99457 70%,#e2cd9d 100%);box-shadow:18px 25px 48px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.52);transform:rotate(-8deg);display:flex;align-items:center;flex-direction:column;padding:28px 18px 18px;color:#1b211c;overflow:hidden}.hero-sachet:before,.product-sachet:before{content:"";position:absolute;inset:8px;border:1px solid rgba(93,68,28,.28);border-radius:8px}.foil-line{height:12px;position:absolute;top:14px;left:0;right:0;border-top:1px dashed rgba(70,50,20,.45);border-bottom:1px solid rgba(255,255,255,.45)}.sachet-brand{font-weight:900;letter-spacing:.1em;font-size:22px;line-height:.95;text-align:center;margin-top:20px}.sachet-mark{font-size:7px;letter-spacing:.19em;line-height:1.7;text-align:center;margin-top:25px}.sachet-label{font-size:8px;letter-spacing:.18em;text-align:center;line-height:1.5;margin-top:auto;border-top:1px solid rgba(38,42,33,.32);padding-top:12px;width:100%}.sachet-glint{position:absolute;top:-30px;bottom:-30px;left:44%;width:13px;background:rgba(255,255,255,.18);transform:rotate(12deg);filter:blur(3px)}.hero-caption{position:absolute;bottom:26px;right:4%;font-size:8px;letter-spacing:.16em;color:#a7a69c}.hero-caption b{color:#d6b878;margin:0 12px}.hero-stamp{position:absolute;right:9%;top:11%;font-family:Georgia,serif;font-size:20px;line-height:.9;color:#d6b878;border:1px solid rgba(214,184,120,.6);border-radius:50%;width:43px;height:43px;display:grid;place-content:center;text-align:center;transform:rotate(9deg)}.hero-foot{position:absolute;left:9.5%;right:9.5%;bottom:22px;display:flex;justify-content:space-between;align-items:center;color:#9a9b92;font-size:8px;letter-spacing:.16em;z-index:1}.hero-foot a{font-size:18px;text-decoration:none;color:#d6b878}
-  .section-wrap{padding:110px 12% 120px}.section-top,.contact-top{display:flex;justify-content:space-between;align-items:center}.dark-eyebrow{color:#887144}.section-index{font-size:9px;letter-spacing:.15em;color:#85847a}.product-heading{display:flex;justify-content:space-between;align-items:end;margin:26px 0 42px}.product-heading h2,.contact h2{font-size:clamp(40px,5vw,61px);margin:0}.product-heading h2 em,.contact h2 em{color:#937946}.product-heading p{width:230px;margin:0 0 4px;color:#77776e;font-size:12px}.product-card{padding:0;border:1px solid #e1ded4;background:#f8f7f2;color:#181914;text-align:left;width:100%;display:grid;grid-template-columns:1.05fr 1fr;cursor:pointer;transition:box-shadow .25s,transform .25s;text-align:left}.product-card:hover,.product-card:focus-visible{transform:translateY(-4px);box-shadow:0 20px 55px rgba(38,34,25,.12);outline:2px solid #c7a96e;outline-offset:3px}.card-visual{min-height:355px;background:#e8e4d9;position:relative;overflow:hidden;display:grid;place-items:center}.card-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 55% 47%,#f8f5eb 0%,#e4ded0 52%,#d8d1c3 100%)}.card-glow{position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(244,228,187,.56);filter:blur(10px)}.product-sachet{width:144px;height:235px;transform:rotate(8deg);padding-top:22px;box-shadow:16px 22px 34px rgba(59,48,29,.2)}.product-sachet .sachet-brand{font-size:19px;margin-top:17px}.product-sachet .sachet-mark{font-size:6px;margin-top:18px}.product-sachet .sachet-label{font-size:7px;padding-top:9px}.card-sparkle{position:absolute;right:22%;top:20%;font-size:25px;color:#b49357}.card-note{position:absolute;left:22px;bottom:19px;font-size:8px;letter-spacing:.15em;color:#777468}.card-info{padding:45px 8%;display:flex;flex-direction:column;justify-content:center}.card-title{display:flex;justify-content:space-between;align-items:center;gap:14px}.card-title small{display:block;color:#8c774c;font-size:8px;letter-spacing:.16em;margin-bottom:12px}.card-title strong{display:block;font-size:23px;font-weight:500;line-height:1.25;max-width:300px}.round-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid #d7d2c4;font-size:16px;flex:none}.card-description{display:block;margin-top:16px;max-width:310px;color:#78786e;font-size:12px;line-height:1.8}.card-link{display:flex;justify-content:space-between;margin-top:38px;padding-top:14px;border-top:1px solid #e4e0d6;color:#665537;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-  .standard{padding:100px 14%;background:#ded8ca;display:grid;grid-template-columns:1fr 2fr .8fr;align-items:center;gap:35px;position:relative;overflow:hidden}.standard-mark{font-family:Georgia,serif;font-size:175px;line-height:1;color:rgba(145,116,63,.22);position:relative}.standard-mark span{font-family:Arial,sans-serif;font-size:26px;position:absolute;top:18px;left:100px;color:#927647}.standard h2{font-size:clamp(40px,4.4vw,59px);margin:22px 0 18px;color:#25251f}.standard h2 em{color:#8a7041}.standard p{max-width:410px;color:#66655c;font-size:13px;line-height:1.9;margin:0}.standard-aside{justify-self:end;display:flex;flex-direction:column;gap:13px;color:#796844;font-size:8px;letter-spacing:.14em}.standard-aside>span:first-child{font-family:Georgia,serif;font-size:24px}.aside-rule{width:30px;height:1px;background:#9b845b}
-  .contact{padding:95px 12% 45px;background:#f4f2ec}.contact h2{margin-top:35px}.contact-email{display:inline-flex;gap:20px;align-items:center;margin:27px 0 65px;padding-bottom:11px;border-bottom:1px solid #bfa878;color:#26261f;text-decoration:none;font-family:Georgia,serif;font-size:clamp(20px,3vw,30px)}.contact-email span{font-family:Arial,sans-serif;font-size:15px;color:#927647}.contact-bottom{display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid #dedbd1;color:#79796f;font-size:10px}.social-link{text-decoration:none;transition:color .2s}.social-link span{margin:0 8px;color:#a07f48}footer{padding:24px 7.2%;background:#11120f;color:#8d8e85;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:.13em}.footer-mark{font-size:13px}.back-top{text-decoration:none;color:#c9b37f}
-  dialog{width:min(860px,calc(100% - 32px));max-width:860px;padding:0;border:0;background:#f5f2e9;color:#191a16;box-shadow:0 25px 100px rgba(0,0,0,.4);grid-template-columns:.85fr 1.15fr;overflow:visible}dialog[open]{display:grid;animation:dialog-in .2s ease-out}@keyframes dialog-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}dialog::backdrop{background:rgba(10,11,9,.76);backdrop-filter:blur(4px)}.dialog-close{position:absolute;right:13px;top:13px;border:0;background:#fff;color:#24251f;width:34px;height:34px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer;z-index:1}.dialog-visual{min-height:430px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#eee3c5,#dcd5c7)}.dialog-halo{position:absolute;width:280px;height:280px;border:1px solid rgba(159,128,70,.23);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.08),0 0 0 60px rgba(255,255,255,.07)}.dialog-sachet{width:170px;height:280px;transform:rotate(-6deg)}.dialog-sachet .sachet-brand{font-size:22px}.dialog-copy{padding:62px 48px 42px;align-self:center}.dialog-copy h2{font-size:clamp(34px,4vw,48px);margin:21px 0 17px;color:#20211b}.dialog-copy h2 em{color:#8d7447}.dialog-copy>p{font-size:13px;line-height:1.9;color:#707067}.detail-row{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}.detail-row span{border:1px solid #d9d2c4;padding:7px 9px;color:#70644e;font-size:7px;letter-spacing:.1em}.button-dark{background:#191a16;color:#f1eee5}.button-dark:hover{background:#806a40}
-  @media(max-width:760px){.site-header{height:auto;min-height:76px;padding:14px 5%;grid-template-columns:1fr auto;gap:8px}.site-header nav{grid-column:1/-1;grid-row:2;justify-self:center;gap:17px;padding:7px 0 4px}.site-header nav a{font-size:8px}.language{grid-column:2;grid-row:1}.hero{min-height:720px;grid-template-columns:1fr;padding:65px 8% 70px}.hero-copy{align-self:start}.hero h1{font-size:clamp(48px,12vw,68px)}.hero-art{min-height:300px}.hero-sachet{width:145px;height:242px}.orbit{width:265px;height:265px}.orbit-two{width:340px;height:340px}.hero-caption{bottom:2px;right:0}.hero-stamp{right:8%;top:4%}.hero-foot{left:8%;right:8%;font-size:7px}.section-wrap{padding:76px 7% 82px}.product-heading{align-items:start;gap:18px;flex-direction:column;margin-bottom:28px}.product-heading h2,.contact h2{font-size:45px}.product-heading p{width:auto;max-width:280px}.product-card{grid-template-columns:1fr}.card-visual{min-height:300px}.card-info{padding:30px 7%}.card-title strong{font-size:21px}.card-link{margin-top:27px}.standard{padding:75px 8%;grid-template-columns:65px 1fr;gap:24px}.standard-mark{font-size:96px;align-self:start;margin-top:8px}.standard-mark span{left:54px;top:9px;font-size:20px}.standard h2{font-size:42px}.standard-aside{grid-column:2;justify-self:start;flex-direction:row;align-items:center}.contact{padding:70px 7% 35px}.contact-email{margin-bottom:48px}footer{padding:21px 5%;gap:15px;flex-wrap:wrap;font-size:7px}footer>span{order:3;width:100%;text-align:center}.footer-mark{font-size:11px}dialog[open]{grid-template-columns:1fr;max-height:90vh;overflow-y:auto}.dialog-visual{min-height:240px}.dialog-sachet{height:200px;width:124px}.dialog-copy{padding:34px 27px 28px}.dialog-copy h2{font-size:38px}.dialog-copy>p{font-size:12px}.detail-row{margin:20px 0 23px}}
-  @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  :global(*){box-sizing:border-box}
+  :global(html){scroll-behavior:smooth;scroll-padding-top:90px}
+  :global(body){margin:0;background:#f4f2ec;color:#161713;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  :global(main){width:100%;max-width:none;margin:0;padding:0}
+  :global(a){color:inherit}
+  :global(button){font:inherit}
+
+  .site-header{height:82px;padding:0 7.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#11120f;color:#f5f3ec;border-bottom:1px solid rgba(222,193,127,.2);position:relative;z-index:2}
+  .wordmark{font-size:17px;font-weight:800;letter-spacing:.13em;text-decoration:none;color:#f3f0e7;white-space:nowrap}
+  .wordmark span{color:#d6b878}
+  .wordmark i{font-size:8px;font-style:normal;vertical-align:top;margin-left:3px}
+  .site-header nav{display:flex;gap:25px}
+  .site-header nav a{text-decoration:none;color:#c9c8c1;font-size:10px;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+  .site-header nav a:hover,.social-link:hover{color:#d6b878}
+  .language{justify-self:end;display:flex;gap:10px;align-items:center;color:#6f7068;font-size:10px;letter-spacing:.13em}
+  .lang-btn{padding:8px 0;border:0;background:none;color:#85867e;font-size:10px;letter-spacing:.12em;cursor:pointer}
+  .lang-btn.active,.lang-btn:hover{color:#e1c88d}
+
+  .hero{min-height:635px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:#11120f;color:#f4f2ec;padding:76px 9.5% 82px}
+  .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 47%,rgba(199,165,99,.13),transparent 39%),linear-gradient(110deg,transparent 48%,rgba(255,255,255,.018) 48.1%,transparent 48.4%);pointer-events:none}
+  .hero-grain{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");pointer-events:none}
+  .hero-copy{align-self:center;position:relative;z-index:1;padding-bottom:16px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:.2em;color:#d8bd82}
+  .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#d8bd82;box-shadow:0 0 12px #d8bd82}
+  .hero h1,.product-heading h2,.standard h2,.contact h2,.dialog-copy h2{margin:26px 0 20px;font-size:clamp(43px,5vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.055em}
+  .hero h1 em,.product-heading h2 em,.standard h2 em,.contact h2 em,.dialog-copy h2 em{font-family:Georgia,serif;font-weight:400;color:#d6b878}
+  .hero-copy>p{max-width:360px;margin:0 0 30px;color:#b7b7ae;font-size:14px;line-height:1.8}
+  .button{display:inline-flex;align-items:center;gap:36px;min-height:48px;padding:0 18px;text-decoration:none;text-transform:uppercase;font-size:9px;font-weight:700;letter-spacing:.13em;transition:transform .2s,background .2s}
+  .button:hover{transform:translateY(-2px)}
+  .button-light{background:#eee9dc;color:#191a16}
+  .button-light:hover{background:#d6b878}
+  .hero-art{position:relative;display:grid;place-items:center;min-height:410px;z-index:1}
+  .orbit{position:absolute;border:1px solid rgba(212,184,124,.14);border-radius:50%;width:350px;height:350px}
+  .orbit-two{width:450px;height:450px;border-color:rgba(212,184,124,.08)}
+  .hero-sachet,.product-sachet{position:relative;width:178px;height:300px;border-radius:12px 12px 15px 15px;background:linear-gradient(106deg,#c9a86c 0%,#f1dfb4 15%,#d8bd84 27%,#f2e4c5 49%,#b99457 70%,#e2cd9d 100%);box-shadow:18px 25px 48px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.52);transform:rotate(-8deg);display:flex;align-items:center;flex-direction:column;padding:28px 18px 18px;color:#1b211c;overflow:hidden}
+  .hero-sachet:before,.product-sachet:before{content:"";position:absolute;inset:8px;border:1px solid rgba(93,68,28,.28);border-radius:8px}
+  .foil-line{height:12px;position:absolute;top:14px;left:0;right:0;border-top:1px dashed rgba(70,50,20,.45);border-bottom:1px solid rgba(255,255,255,.45)}
+  .sachet-brand{font-weight:900;letter-spacing:.1em;font-size:22px;line-height:.95;text-align:center;margin-top:20px}
+  .sachet-mark{font-size:7px;letter-spacing:.19em;line-height:1.7;text-align:center;margin-top:25px}
+  .sachet-label{font-size:8px;letter-spacing:.18em;text-align:center;line-height:1.5;margin-top:auto;border-top:1px solid rgba(38,42,33,.32);padding-top:12px;width:100%}
+  .sachet-glint{position:absolute;top:-30px;bottom:-30px;left:44%;width:13px;background:rgba(255,255,255,.18);transform:rotate(12deg);filter:blur(3px)}
+  .hero-caption{position:absolute;bottom:26px;right:4%;font-size:8px;letter-spacing:.16em;color:#a7a69c}
+  .hero-caption b{color:#d6b878;margin:0 12px}
+  .hero-stamp{position:absolute;right:9%;top:11%;font-family:Georgia,serif;font-size:20px;line-height:.9;color:#d6b878;border:1px solid rgba(214,184,120,.6);border-radius:50%;width:43px;height:43px;display:grid;place-content:center;text-align:center;transform:rotate(9deg)}
+  .hero-foot{position:absolute;left:9.5%;right:9.5%;bottom:22px;display:flex;justify-content:space-between;align-items:center;color:#9a9b92;font-size:8px;letter-spacing:.16em;z-index:1}
+  .hero-foot a{font-size:18px;text-decoration:none;color:#d6b878}
+
+  .section-wrap{padding:110px 12% 120px}
+  .section-top,.contact-top{display:flex;justify-content:space-between;align-items:center}
+  .dark-eyebrow{color:#887144}
+  .section-index{font-size:9px;letter-spacing:.15em;color:#85847a}
+  .product-heading{display:flex;justify-content:space-between;align-items:end;margin:26px 0 42px}
+  .product-heading h2,.contact h2{font-size:clamp(40px,5vw,61px);margin:0}
+  .product-heading h2 em,.contact h2 em{color:#937946}
+  .product-heading p{width:230px;margin:0 0 4px;color:#77776e;font-size:12px}
+
+  .product-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .product-card{padding:0;border:1px solid #e1ded4;background:#f8f7f2;color:#181914;text-align:left;width:100%;display:grid;grid-template-columns:1fr;cursor:pointer;transition:box-shadow .25s,transform .25s}
+  .product-card:hover,.product-card:focus-visible{transform:translateY(-4px);box-shadow:0 20px 55px rgba(38,34,25,.12);outline:2px solid #c7a96e;outline-offset:3px}
+  .card-visual{min-height:300px;background:#e8e4d9;position:relative;overflow:hidden;display:grid;place-items:center}
+  .card-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 55% 47%,#f8f5eb 0%,#e4ded0 52%,#d8d1c3 100%)}
+  .pure-visual:before{background:radial-gradient(ellipse at 55% 47%,#fff 0%,#ecece8 52%,#d8d9d5 100%)}
+  .card-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:rgba(244,228,187,.56);filter:blur(10px)}
+  .pure-visual .card-glow{background:rgba(255,255,255,.8)}
+  .product-sachet{width:144px;height:235px;transform:rotate(8deg);padding-top:22px;box-shadow:16px 22px 34px rgba(59,48,29,.2)}
+  .product-sachet .sachet-brand{font-size:19px;margin-top:17px}
+  .product-sachet .sachet-mark{font-size:6px;margin-top:18px}
+  .product-sachet .sachet-label{font-size:7px;padding-top:9px}
+  .lemon-sachet{background:linear-gradient(106deg,#c5a45d,#f6e8b5 25%,#e5c66d 50%,#f5e6b0 75%,#b99448)}
+  .pure-sachet{background:linear-gradient(106deg,#c5c7c2,#fff 25%,#e6e8e3 50%,#fff 75%,#b8bbb6)}
+  .card-sparkle{position:absolute;right:18%;top:18%;font-size:25px;color:#b49357}
+  .card-note{position:absolute;left:22px;bottom:19px;font-size:8px;letter-spacing:.15em;color:#777468}
+  .card-info{padding:28px 9%;display:flex;flex-direction:column;justify-content:center}
+  .card-title{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .card-title small{display:block;color:#8c774c;font-size:8px;letter-spacing:.16em;margin-bottom:12px}
+  .card-title strong{display:block;font-size:23px;font-weight:500;line-height:1.25}
+  .round-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid #d7d2c4;font-size:16px;flex:none}
+  .card-description{display:block;margin-top:16px;max-width:310px;color:#78786e;font-size:12px;line-height:1.8}
+  .card-link{display:flex;justify-content:space-between;margin-top:28px;padding-top:14px;border-top:1px solid #e4e0d6;color:#665537;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+
+  .packaging{background:#eae6dc;padding-top:90px}
+  .packaging-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+  .packaging-card{background:#f8f7f2;border:1px solid #ded9cc}
+  .pack-preview{height:210px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#f8f5eb,#ded9cd)}
+  .preview-sachet{width:105px;height:150px;border-radius:9px;background:linear-gradient(110deg,#c5a45d,#f6e8b5 35%,#d8bd84 70%,#f2dfad);box-shadow:9px 12px 22px rgba(0,0,0,.16);display:flex;align-items:center;flex-direction:column;padding:24px 10px 12px;color:#25251d;text-align:center;transform:rotate(-6deg);position:relative;overflow:hidden}
+  .preview-sachet:after{content:"";position:absolute;inset:5px;border:1px solid rgba(70,55,25,.25);border-radius:6px}
+  .preview-sachet strong{font-size:13px;line-height:.95;letter-spacing:.08em}
+  .preview-sachet span{font-size:5px;letter-spacing:.12em;margin-top:22px}
+  .preview-sachet small{font-size:5px;letter-spacing:.08em;margin-top:auto;border-top:1px solid rgba(0,0,0,.25);padding-top:8px}
+  .split-sachet{background:linear-gradient(110deg,#c5a45d,#f6e8b5 35%,#d8bd84 70%,#f2dfad)}
+  .ad-sachet{background:linear-gradient(110deg,#c5a45d,#f6e8b5 35%,#d8bd84 70%,#f2dfad)}
+  .ad-sachet span{border:1px dashed rgba(40,40,30,.45);padding:9px 5px;margin-top:14px}
+  .custom-sachet{background:linear-gradient(110deg,#c8c9c4,#fff 35%,#e5e6e0 70%,#c5c7c1)}
+  .pack-copy{padding:22px 20px 25px}
+  .pack-copy>small{color:#917849;font-size:8px;letter-spacing:.16em}
+  .pack-copy h3{font-size:17px;font-weight:500;line-height:1.3;margin:12px 0}
+  .pack-copy p{font-size:11px;line-height:1.8;color:#77766d;margin:0}
+  .packaging-note{font-size:10px;line-height:1.7;color:#77766d;margin:25px 0 0}
+
+  .standard{padding:100px 14%;background:#ded8ca;display:grid;grid-template-columns:1fr 2fr .8fr;align-items:center;gap:35px;position:relative;overflow:hidden}
+  .standard-mark{font-family:Georgia,serif;font-size:175px;line-height:1;color:rgba(145,116,63,.22);position:relative}
+  .standard-mark span{font-family:Arial,sans-serif;font-size:26px;position:absolute;top:18px;left:100px;color:#927647}
+  .standard h2{font-size:clamp(40px,4.4vw,59px);margin:22px 0 18px;color:#25251f}
+  .standard h2 em{color:#8a7041}
+  .standard p{max-width:410px;color:#66655c;font-size:13px;line-height:1.9;margin:0}
+  .standard-aside{justify-self:end;display:flex;flex-direction:column;gap:13px;color:#796844;font-size:8px;letter-spacing:.14em}
+  .standard-aside>span:first-child{font-family:Georgia,serif;font-size:24px}
+  .aside-rule{width:30px;height:1px;background:#9b845b}
+
+  .contact{padding:95px 12% 45px;background:#f4f2ec}
+  .contact h2{margin-top:35px}
+  .contact-email{display:inline-flex;gap:20px;align-items:center;margin:27px 0 65px;padding-bottom:11px;border-bottom:1px solid #bfa878;color:#26261f;text-decoration:none;font-family:Georgia,serif;font-size:clamp(20px,3vw,30px)}
+  .contact-email span{font-family:Arial,sans-serif;font-size:15px;color:#927647}
+  .contact-bottom{display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid #dedbd1;color:#79796f;font-size:10px}
+  .social-link{text-decoration:none;transition:color .2s}
+  .social-link span{margin:0 8px;color:#a07f48}
+  footer{padding:24px 7.2%;background:#11120f;color:#8d8e85;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:.13em}
+  .footer-mark{font-size:13px}
+  .back-top{text-decoration:none;color:#c9b37f}
+
+  dialog{width:min(860px,calc(100% - 32px));max-width:860px;padding:0;border:0;background:#f5f2e9;color:#191a16;box-shadow:0 25px 100px rgba(0,0,0,.4);grid-template-columns:.85fr 1.15fr;overflow:visible}
+  dialog[open]{display:grid;animation:dialog-in .2s ease-out}
+  @keyframes dialog-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  dialog::backdrop{background:rgba(10,11,9,.76);backdrop-filter:blur(4px)}
+  .dialog-close{position:absolute;right:13px;top:13px;border:0;background:#fff;color:#24251f;width:34px;height:34px;border-radius:50%;font-size:23px;line-height:1;cursor:pointer;z-index:1}
+  .dialog-visual{min-height:430px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#eee3c5,#dcd5c7)}
+  .dialog-halo{position:absolute;width:280px;height:280px;border:1px solid rgba(159,128,70,.23);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.08),0 0 0 60px rgba(255,255,255,.07)}
+  .dialog-sachet{width:170px;height:280px;transform:rotate(-6deg)}
+  .dialog-copy{padding:62px 48px 42px;align-self:center}
+  .dialog-copy h2{font-size:clamp(34px,4vw,48px);margin:21px 0 17px;color:#20211b}
+  .dialog-copy h2 em{color:#8d7447}
+  .dialog-copy>p{font-size:13px;line-height:1.9;color:#707067}
+  .detail-row{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
+  .detail-row span{border:1px solid #d9d2c4;padding:7px 9px;color:#70644e;font-size:7px;letter-spacing:.1em}
+  .button-dark{background:#191a16;color:#f1eee5}
+  .button-dark:hover{background:#806a40}
+
+  @media(max-width:1000px){
+    .site-header{padding-left:4%;padding-right:4%}
+    .site-header nav{gap:15px}
+    .site-header nav a{font-size:9px}
+    .packaging-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:760px){
+    .site-header{height:auto;min-height:76px;padding:14px 5%;grid-template-columns:1fr auto;gap:8px}
+    .site-header nav{grid-column:1/-1;grid-row:2;justify-self:center;gap:12px;padding:7px 0 4px;flex-wrap:wrap}
+    .site-header nav a{font-size:8px}
+    .language{grid-column:2;grid-row:1}
+    .hero{min-height:720px;grid-template-columns:1fr;padding:65px 8% 70px}
+    .hero-copy{align-self:start}
+    .hero h1{font-size:clamp(48px,12vw,68px)}
+    .hero-art{min-height:300px}
+    .hero-sachet{width:145px;height:242px}
+    .orbit{width:265px;height:265px}
+    .orbit-two{width:340px;height:340px}
+    .hero-caption{bottom:2px;right:0}
+    .hero-stamp{right:8%;top:4%}
+    .hero-foot{left:8%;right:8%;font-size:7px}
+    .section-wrap{padding:76px 7% 82px}
+    .product-heading{align-items:start;gap:18px;flex-direction:column;margin-bottom:28px}
+    .product-heading h2,.contact h2{font-size:45px}
+    .product-grid{grid-template-columns:1fr}
+    .card-visual{min-height:280px}
+    .card-info{padding:28px 7%}
+    .standard{padding:75px 8%;grid-template-columns:65px 1fr;gap:24px}
+    .standard-mark{font-size:96px;align-self:start;margin-top:8px}
+    .standard-mark span{left:54px;top:9px;font-size:20px}
+    .standard h2{font-size:42px}
+    .standard-aside{grid-column:2;justify-self:start;flex-direction:row;align-items:center}
+    .contact{padding:70px 7% 35px}
+    .contact-email{margin-bottom:48px}
+    footer{padding:21px 5%;gap:15px;flex-wrap:wrap;font-size:7px}
+    footer>span{order:3;width:100%;text-align:center}
+    .footer-mark{font-size:11px}
+    .packaging-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .pack-copy{padding:17px 13px 20px}
+    .pack-copy h3{font-size:15px}
+    .pack-preview{height:175px}
+    dialog[open]{grid-template-columns:1fr;max-height:90vh;overflow-y:auto}
+    .dialog-visual{min-height:240px}
+    .dialog-sachet{height:200px;width:124px}
+    .dialog-copy{padding:34px 27px 28px}
+    .dialog-copy h2{font-size:38px}
+    .dialog-copy>p{font-size:12px}
+    .detail-row{margin:20px 0 23px}
+  }
+  @media(max-width:390px){
+    .packaging-grid{grid-template-columns:1fr}
+    .pack-preview{height:190px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    :global(html){scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
 </style>
 
 <script>
   const copy = {
-    en: { home:"Home", productsNav:"Our products", aboutNav:"Our standard", contactNav:"Contact", heroEyebrow:"EVERYWHERE CARE", heroTitle:'A little care.<br /><em>Goes everywhere.</em>', heroText:"Everyday essentials, thoughtfully made for wherever the day takes you.", discover:"Meet the collection", heroBottom:"PREMIUM CARE · EVERYDAY COMFORT", collection:"THE ABERCARE EDIT", productsTitle:'Everyday care,<br /><em>made effortless.</em>', productsIntro:"Small essentials. A fresher feeling. Ready whenever you are.", productCategory:"EVERYDAY ESSENTIAL", productName:"Premium Single-Use Wet Wipes", productText:"Individually wrapped for a quick refresh, wherever the day takes you.", viewProduct:"Discover the product", standard:"THE ABERCARE STANDARD", aboutTitle:'Thoughtful care,<br /><em>in every detail.</em>', aboutText:"ABERCARE brings quality and convenience together in everyday essentials designed to fit real life.", asideText:"MADE FOR THE MOMENTS<br />THAT MOVE WITH YOU", getInTouch:"LET'S TALK", contactTitle:'Good things<br /><em>start with hello.</em>', location:"Pristina, Kosovo", footer:"© 2026 ABERCARE. ALL RIGHTS RESERVED.", backTop:"BACK TO TOP ↑", dialogEyebrow:"EVERYDAY ESSENTIAL · 01", dialogTitle:'A fresh feeling,<br /><em>wherever you are.</em>', dialogText:"Meet the ABERCARE Premium Single-Use Wet Wipe: individually wrapped and easy to take along, for a quick refresh when you need one.", detailOne:"INDIVIDUALLY WRAPPED", detailTwo:"READY TO TAKE ALONG", detailThree:"MADE FOR EVERYDAY", askProduct:"Ask us about this product" },
-    sq: { home:"Ballina", productsNav:"Produktet tona", aboutNav:"Standardi ynë", contactNav:"Kontakti", heroEyebrow:"KUJDES KUDO", heroTitle:'Pak kujdes.<br /><em>Kudo me ju.</em>', heroText:"Gjërat e domosdoshme të përditshme, të menduara për kudo që ju çon dita.", discover:"Njihuni me koleksionin", heroBottom:"KUJDES PREMIUM · REHATI E PËRDITSHME", collection:"ZGJEDHJA ABERCARE", productsTitle:'Kujdesi i përditshëm,<br /><em>më i lehtë.</em>', productsIntro:"Gjërat e vogla. Ndjesi freskie. Gati kurdo që ju duhen.", productCategory:"E DOMOSDOSHME PËRDITSHME", productName:"Peceta të lagura premium, njëpërdorimëshe", productText:"Të paketuara veçmas për freski të shpejtë, kudo që ju çon dita.", viewProduct:"Zbuloni produktin", standard:"STANDARDI ABERCARE", aboutTitle:'Kujdes me mendim,<br /><em>në çdo detaj.</em>', aboutText:"ABERCARE bashkon cilësinë dhe prakticitetin në produkte të përditshme që përshtaten me jetën reale.", asideText:"PËR ÇASTET QË<br />JU SHOQËROJNË KUDO", getInTouch:"LE TË FLASIM", contactTitle:'Gjërat e mira<br /><em>fillojnë me një përshëndetje.</em>', location:"Prishtinë, Kosovë", footer:"© 2026 ABERCARE. TË GJITHA TË DREJTAT E REZERVUARA.", backTop:"KTHEHU LART ↑", dialogEyebrow:"E DOMOSDOSHME PËRDITSHME · 01", dialogTitle:'Ndjesi freskie,<br /><em>kudo që jeni.</em>', dialogText:"Njihuni me pecetën e lagur premium njëpërdorimëshe ABERCARE: e paketuar veçmas dhe e lehtë për t'u marrë me vete, për freski kur ju nevojitet.", detailOne:"E PAKETUAR VEÇMAS", detailTwo:"GATI PËR TA MARRË ME VETE", detailThree:"PËR PËRDORIM TË PËRDITSHËM", askProduct:"Na pyesni për këtë produkt" }
+    en: {
+      home:"Home",productsNav:"Our products",packagingNav:"Packaging options",aboutNav:"Our standard",contactNav:"Contact",
+      heroEyebrow:"EVERYWHERE CARE",heroTitle:'A little care.<br /><em>Goes everywhere.</em>',heroText:"Everyday essentials, thoughtfully made for wherever the day takes you.",discover:"Meet the collection",heroBottom:"PREMIUM CARE · EVERYDAY COMFORT",
+      collection:"THE ABERCARE EDIT",productsTitle:'Everyday care,<br /><em>made effortless.</em>',productsIntro:"Small essentials. A fresher feeling. Ready whenever you are.",
+      lemonCategory:"LEMON SCENTED",lemonText:"A refreshing lemon-scented wipe for everyday moments.",
+      pureCategory:"FRAGRANCE FREE",pureText:"A fragrance-free option for a simple, fresh feeling.",viewProduct:"Discover the product",
+      packagingEyebrow:"YOUR BRAND, YOUR WAY",packagingTitle:'More than a wipe.<br /><em>A branding opportunity.</em>',packagingIntro:"Flexible packaging concepts for businesses, brands and everyday experiences.",
+      packOneTag:"OPTION 01",packOneTitle:"ABERCARE Signature",packOneText:"A consistent ABERCARE design on both sides of the sachet.",
+      packTwoTag:"OPTION 02",packTwoTitle:"Business Personalisation",packTwoText:"ABERCARE on one side, your business logo and details on the other.",
+      packThreeTag:"OPTION 03",packThreeTitle:"Advertising Partnership",packThreeText:"ABERCARE on one side, a partner brand's promotional message on the other.",
+      packFourTag:"OPTION 04",packFourTitle:"Fully Customised",packFourText:"A packaging concept designed around your own brand identity.",
+      packagingNote:"Packaging concepts are subject to production capabilities, printing requirements and minimum order quantities.",
+      standard:"THE ABERCARE STANDARD",aboutTitle:'Thoughtful care,<br /><em>in every detail.</em>',aboutText:"ABERCARE brings quality and convenience together in everyday essentials designed to fit real life.",asideText:"MADE FOR THE MOMENTS<br />THAT MOVE WITH YOU",
+      getInTouch:"LET'S TALK",contactTitle:'Good things<br /><em>start with hello.</em>',location:"Pristina, Kosovo",footer:"© 2026 ABERCARE. ALL RIGHTS RESERVED.",backTop:"BACK TO TOP ↑",askProduct:"Ask us about this product"
+    },
+    sq: {
+      home:"Ballina",productsNav:"Produktet tona",packagingNav:"Mundësitë e paketimit",aboutNav:"Standardi ynë",contactNav:"Kontakti",
+      heroEyebrow:"KUJDES KUDO",heroTitle:'Pak kujdes.<br /><em>Kudo me ju.</em>',heroText:"Gjërat e domosdoshme të përditshme, të menduara për kudo që ju çon dita.",discover:"Njihuni me koleksionin",heroBottom:"KUJDES PREMIUM · REHATI E PËRDITSHME",
+      collection:"ZGJEDHJA ABERCARE",productsTitle:'Kujdesi i përditshëm,<br /><em>më i lehtë.</em>',productsIntro:"Gjërat e vogla. Ndjesi freskie. Gati kurdo që ju duhen.",
+      lemonCategory:"ME AROMË LIMONI",lemonText:"Pecetë e lagur me aromë freskuese limoni për përdorim të përditshëm.",
+      pureCategory:"PA PARFUM",pureText:"Një alternativë pa parfum për një ndjesi të pastër dhe të freskët.",viewProduct:"Zbuloni produktin",
+      packagingEyebrow:"BRANDI JUAJ, MËNYRA JUAJ",packagingTitle:'Më shumë se një pecetë.<br /><em>Një mundësi për brandin tuaj.</em>',packagingIntro:"Mundësi fleksibile paketimi për biznese, marka dhe përdorim të përditshëm.",
+      packOneTag:"MUNDËSIA 01",packOneTitle:"ABERCARE Signature",packOneText:"Dizajn ABERCARE në të dyja anët e paketimit.",
+      packTwoTag:"MUNDËSIA 02",packTwoTitle:"Paketim për biznesin tuaj",packTwoText:"ABERCARE në njërën anë, logoja dhe të dhënat e biznesit tuaj në anën tjetër.",
+      packThreeTag:"MUNDËSIA 03",packThreeTitle:"Partneritet reklamues",packThreeText:"ABERCARE në njërën anë dhe mesazhi reklamues i një marke partnere në anën tjetër.",
+      packFourTag:"MUNDËSIA 04",packFourTitle:"Dizajn tërësisht personal",packFourText:"Paketim i krijuar sipas identitetit të markës suaj.",
+      packagingNote:"Mundësitë e paketimit varen nga kapacitetet e prodhimit, kërkesat për printim dhe sasia minimale e porosisë.",
+      standard:"STANDARDI ABERCARE",aboutTitle:'Kujdes me mendim,<br /><em>në çdo detaj.</em>',aboutText:"ABERCARE bashkon cilësinë dhe prakticitetin në produkte të përditshme që përshtaten me jetën reale.",asideText:"PËR ÇASTET QË<br />JU SHOQËROJNË KUDO",
+      getInTouch:"LE TË FLASIM",contactTitle:'Gjërat e mira<br /><em>fillojnë me një përshëndetje.</em>',location:"Prishtinë, Kosovë",footer:"© 2026 ABERCARE. TË GJITHA TË DREJTAT E REZERVUARA.",backTop:"KTHEHU LART ↑",askProduct:"Na pyesni për këtë produkt"
+    }
   } as const;
 
+  type Language = keyof typeof copy;
+  type Product = "lemon" | "pure";
+
+  const productDetails = {
+    en: {
+      lemon: {
+        eyebrow:"LEMON SCENTED · 01",
+        title:'A fresh feeling,<br /><em>with a citrus touch.</em>',
+        text:"Meet ABERCARE Lemon Fresh: a single-use wet wipe concept with a refreshing lemon scent, individually wrapped and easy to take along.",
+        mark:"LEMON<br />FRESH",
+        details:["LEMON SCENTED","INDIVIDUALLY WRAPPED","READY TO TAKE ALONG"],
+        subject:"ABERCARE Lemon Fresh enquiry"
+      },
+      pure: {
+        eyebrow:"FRAGRANCE FREE · 02",
+        title:'Simple care,<br /><em>pure freshness.</em>',
+        text:"Meet ABERCARE Pure Care: a fragrance-free single-use wet wipe concept, individually wrapped for everyday convenience.",
+        mark:"PURE<br />CARE",
+        details:["FRAGRANCE FREE","INDIVIDUALLY WRAPPED","READY TO TAKE ALONG"],
+        subject:"ABERCARE Pure Care enquiry"
+      }
+    },
+    sq: {
+      lemon: {
+        eyebrow:"ME AROMË LIMONI · 01",
+        title:'Ndjesi freskie,<br /><em>me aromë agrumesh.</em>',
+        text:"Njihuni me ABERCARE Lemon Fresh: pecetë e lagur njëpërdorimëshe me aromë freskuese limoni, e paketuar veçmas dhe e lehtë për t'u marrë me vete.",
+        mark:"LEMON<br />FRESH",
+        details:["ME AROMË LIMONI","E PAKETUAR VEÇMAS","GATI PËR TA MARRË ME VETE"],
+        subject:"Pyetje për ABERCARE Lemon Fresh"
+      },
+      pure: {
+        eyebrow:"PA PARFUM · 02",
+        title:'Kujdes i thjeshtë,<br /><em>freski e pastër.</em>',
+        text:"Njihuni me ABERCARE Pure Care: pecetë e lagur njëpërdorimëshe pa parfum, e paketuar veçmas për prakticitet të përditshëm.",
+        mark:"PURE<br />CARE",
+        details:["PA PARFUM","E PAKETUAR VEÇMAS","PRAKTIKE PËRDITË"],
+        subject:"Pyetje për ABERCARE Pure Care"
+      }
+    }
+  } as const;
+
+  let currentLanguage: Language = "en";
+  const dialog = document.querySelector<HTMLDialogElement>("#product-dialog")!;
+
   const setLanguage = (requested: string) => {
-    const lang = requested === "sq" ? "sq" : "en";
+    const lang: Language = requested === "sq" ? "sq" : "en";
+    currentLanguage = lang;
     document.documentElement.lang = lang;
+
     document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n as keyof typeof copy.en;
       element.innerHTML = copy[lang][key];
     });
+
     document.querySelectorAll<HTMLButtonElement>(".lang-btn").forEach((button) => {
       const active = button.dataset.lang === lang;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
-    localStorage.setItem("abercare-language", lang);
-  };
-  document.querySelectorAll<HTMLButtonElement>(".lang-btn").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.lang || "en")));
-  setLanguage(localStorage.getItem("abercare-language") || "en");
 
-  const dialog = document.querySelector<HTMLDialogElement>("#product-dialog")!;
-  document.querySelector<HTMLButtonElement>("#open-product")?.addEventListener("click", () => dialog.showModal());
+    localStorage.setItem("abercare-language", lang);
+
+    if (dialog.open) {
+      const activeProduct = dialog.dataset.product as Product | undefined;
+      if (activeProduct) openProduct(activeProduct, false);
+    }
+  };
+
+  function openProduct(product: Product, show = true) {
+    const info = productDetails[currentLanguage][product];
+
+    document.getElementById("dialog-eyebrow")!.textContent = info.eyebrow;
+    document.getElementById("dialog-title")!.innerHTML = info.title;
+    document.getElementById("dialog-text")!.textContent = info.text;
+    document.getElementById("dialog-sachet-mark")!.innerHTML = info.mark;
+
+    const detailElements = document.querySelectorAll<HTMLSpanElement>(".detail-row span");
+    info.details.forEach((detail, index) => {
+      if (detailElements[index]) detailElements[index].textContent = detail;
+    });
+
+    const emailLink = document.getElementById("dialog-email") as HTMLAnchorElement;
+    emailLink.href = `mailto:info@abercare.net?subject=${encodeURIComponent(info.subject)}`;
+    dialog.dataset.product = product;
+
+    if (show && !dialog.open) dialog.showModal();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".lang-btn").forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang || "en"));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-product]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const product = button.dataset.product;
+      if (product === "lemon" || product === "pure") openProduct(product);
+    });
+  });
+
   document.querySelector<HTMLButtonElement>(".dialog-close")?.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener("keydown", (event) => { if (event.key === "Escape") dialog.close(); });
+
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  setLanguage(localStorage.getItem("abercare-language") || "en");
 </script>

@@ -209,20 +209,28 @@ import BaseHead from "../components/BaseHead.astro";
         </div>
         <h2 data-i18n="contactTitle">Good things<br /><em>start with hello.</em></h2>
 
-        <div class="contact-details">
-          <a class="contact-email" href="mailto:info@abercare.net">
-            info@abercare.net <span>↗</span>
-          </a>
+       <div class="contact-details">
+  <a class="contact-item" href="mailto:info@abercare.net">
+    <span class="contact-label">Email</span>
+    <span class="contact-value">info@abercare.net</span>
+    <span class="contact-arrow">↗</span>
+  </a>
 
-          <a href="https://instagram.com/abercare.official"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="social-link">
-            Instagram <span>@abercare.official</span> ↗
-          </a>
+  <a
+    class="contact-item"
+    href="https://www.instagram.com/abercare.official/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="contact-label">Instagram</span>
+    <span class="contact-value">@abercare.official</span>
+    <span class="contact-arrow">↗</span>
+  </a>
 
-          <span class="contact-location" data-i18n="location">Prishtina, Kosovo</span>
-        </div>
+  <p class="contact-location" data-i18n="location">
+    Prishtina, Kosovo
+  </p>
+</div>
       </section>
     </main>
 
@@ -245,7 +253,7 @@ import BaseHead from "../components/BaseHead.astro";
         </span>
       </div>
       <div class="dialog-copy">
-        <span class="eyebrow dark-eyebrow" id="dialog-eyebrow">LEMON SCENTED · 01</span>
+        <span class="eyebrow dark-eyebrow" id="dialog-eyebrow">LEMON SCENTED · </span>
         <h2 id="dialog-title">A fresh feeling,<br /><em>wherever you are.</em></h2>
         <p id="dialog-text">Meet the ABERCARE Lemon Fresh wet wipe.</p>
         <div class="detail-row">
@@ -477,10 +485,10 @@ import BaseHead from "../components/BaseHead.astro";
       lemonCategory:"LEMON SCENTED",lemonText:"A refreshing lemon-scented wipe for everyday moments.",
       pureCategory:"FRAGRANCE FREE",pureText:"A fragrance-free option for a simple, fresh feeling.",viewProduct:"Discover the product",
       packagingEyebrow:"YOUR BRAND, YOUR WAY",packagingTitle:'More than a wipe.<br /><em>A branding opportunity.</em>',packagingIntro:"Flexible packaging concepts for businesses, brands and everyday experiences.",
-      packOneTag:"OPTION 01",packOneTitle:"ABERCARE Signature",packOneText:"A consistent ABERCARE design on both sides of the sachet.",
-      packTwoTag:"OPTION 02",packTwoTitle:"Business Personalisation",packTwoText:"ABERCARE on one side, your business logo and details on the other.",
-      packThreeTag:"OPTION 03",packThreeTitle:"Advertising Partnership",packThreeText:"ABERCARE on one side, a partner brand's promotional message on the other.",
-      packFourTag:"OPTION 04",packFourTitle:"Fully Customised",packFourText:"A packaging concept designed around your own brand identity.",
+      packOneTag:"SIGNATURE",packOneTitle:"ABERCARE Signature",packOneText:"A consistent ABERCARE design on both sides of the sachet.",
+      packTwoTag:"BUSINESS",packTwoTitle:"Business Personalisation",packTwoText:"ABERCARE on one side, your business logo and details on the other.",
+      packThreeTag:"PARTNERSHIP",packThreeTitle:"Advertising Partnership",packThreeText:"ABERCARE on one side, a partner brand's promotional message on the other.",
+      packFourTag:"CUSTOM",packFourTitle:"Fully Customised",packFourText:"A packaging concept designed around your own brand identity.",
       packagingNote:"Packaging concepts are subject to production capabilities, printing requirements and minimum order quantities.",
       standard:"THE ABERCARE STANDARD",aboutTitle:'Thoughtful care,<br /><em>in every detail.</em>',aboutText:"ABERCARE brings quality and convenience together in everyday essentials designed to fit real life.",asideText:"MADE FOR THE MOMENTS<br />THAT MOVE WITH YOU",
       getInTouch:"LET'S TALK",contactTitle:'Good things<br /><em>start with hello.</em>',location:"Prishtina, Kosovo",footer:"© 2026 ABERCARE. ALL RIGHTS RESERVED.",backTop:"BACK TO TOP ↑",askProduct:"Ask us about this product"
@@ -492,10 +500,10 @@ import BaseHead from "../components/BaseHead.astro";
       lemonCategory:"ME AROMË LIMONI",lemonText:"Pecetë e lagur me aromë freskuese limoni për përdorim të përditshëm.",
       pureCategory:"PA PARFUM",pureText:"Një alternativë pa parfum për një ndjesi të pastër dhe të freskët.",viewProduct:"Zbuloni produktin",
       packagingEyebrow:"BRANDI JUAJ, MËNYRA JUAJ",packagingTitle:'Më shumë se një pecetë.<br /><em>Një mundësi për brandin tuaj.</em>',packagingIntro:"Mundësi fleksibile paketimi për biznese, marka dhe përdorim të përditshëm.",
-      packOneTag:"MUNDËSIA 01",packOneTitle:"ABERCARE Signature",packOneText:"Dizajn ABERCARE në të dyja anët e paketimit.",
-      packTwoTag:"MUNDËSIA 02",packTwoTitle:"Paketim për biznesin tuaj",packTwoText:"ABERCARE në njërën anë, logoja dhe të dhënat e biznesit tuaj në anën tjetër.",
-      packThreeTag:"MUNDËSIA 03",packThreeTitle:"Partneritet reklamues",packThreeText:"ABERCARE në njërën anë dhe mesazhi reklamues i një marke partnere në anën tjetër.",
-      packFourTag:"MUNDËSIA 04",packFourTitle:"Dizajn tërësisht personal",packFourText:"Paketim i krijuar sipas identitetit të markës suaj.",
+      packOneTag:"SIGNATURE",packOneTitle:"ABERCARE Signature",packOneText:"Dizajn ABERCARE në të dyja anët e paketimit.",
+      packTwoTag:"BIZNES",packTwoTitle:"Paketim për biznesin tuaj",packTwoText:"ABERCARE në njërën anë, logoja dhe të dhënat e biznesit tuaj në anën tjetër.",
+      packThreeTag:"PARTNERITET",packThreeTitle:"Partneritet reklamues",packThreeText:"ABERCARE në njërën anë dhe mesazhi reklamues i një marke partnere në anën tjetër.",
+      packFourTag:"PERSONALE",packFourTitle:"Dizajn tërësisht personal",packFourText:"Paketim i krijuar sipas identitetit të markës suaj.",
       packagingNote:"Mundësitë e paketimit varen nga kapacitetet e prodhimit, kërkesat për printim dhe sasia minimale e porosisë.",
       standard:"STANDARDI ABERCARE",aboutTitle:'Kujdes me mendim,<br /><em>në çdo detaj.</em>',aboutText:"ABERCARE bashkon cilësinë dhe prakticitetin në produkte të përditshme që përshtaten me jetën reale.",asideText:"PËR ÇASTET QË<br />JU SHOQËROJNË KUDO",
       getInTouch:"LE TË FLASIM",contactTitle:'Gjërat e mira<br /><em>fillojnë me një përshëndetje.</em>',location:"Prishtinë, Kosovë",footer:"© 2026 ABERCARE. TË GJITHA TË DREJTAT E REZERVUARA.",backTop:"KTHEHU LART ↑",askProduct:"Na pyesni për këtë produkt"
@@ -508,7 +516,7 @@ import BaseHead from "../components/BaseHead.astro";
   const productDetails = {
     en: {
       lemon: {
-        eyebrow:"LEMON SCENTED · 01",
+        eyebrow:"LEMON SCENTED·",
         title:'A fresh feeling,<br /><em>with a citrus touch.</em>',
         text:"Meet ABERCARE Lemon Fresh: a single-use wet wipe concept with a refreshing lemon scent, individually wrapped and easy to take along.",
         mark:"LEMON<br />FRESH",
@@ -516,7 +524,8 @@ import BaseHead from "../components/BaseHead.astro";
         subject:"ABERCARE Lemon Fresh enquiry"
       },
       pure: {
-        eyebrow:"FRAGRANCE FREE · 02",
+        eyebrow:"FRAGRANCE FREE ·"
+",
         title:'Simple care,<br /><em>pure freshness.</em>',
         text:"Meet ABERCARE Pure Care: a fragrance-free single-use wet wipe concept, individually wrapped for everyday convenience.",
         mark:"PURE<br />CARE",
@@ -526,7 +535,7 @@ import BaseHead from "../components/BaseHead.astro";
     },
     sq: {
       lemon: {
-        eyebrow:"ME AROMË LIMONI · 01",
+        eyebrow:"ME AROMË LIMONI ·",
         title:'Ndjesi freskie,<br /><em>me aromë agrumesh.</em>',
         text:"Njihuni me ABERCARE Lemon Fresh: pecetë e lagur njëpërdorimëshe me aromë freskuese limoni, e paketuar veçmas dhe e lehtë për t'u marrë me vete.",
         mark:"LEMON<br />FRESH",
@@ -534,7 +543,7 @@ import BaseHead from "../components/BaseHead.astro";
         subject:"Pyetje për ABERCARE Lemon Fresh"
       },
       pure: {
-        eyebrow:"PA PARFUM · 02",
+        eyebrow:"PA PARFUM ·",
         title:'Kujdes i thjeshtë,<br /><em>freski e pastër.</em>',
         text:"Njihuni me ABERCARE Pure Care: pecetë e lagur njëpërdorimëshe pa parfum, e paketuar veçmas për prakticitet të përditshëm.",
         mark:"PURE<br />CARE",

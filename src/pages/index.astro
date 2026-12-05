@@ -392,7 +392,11 @@ import BaseHead from "../components/BaseHead.astro";
   .social-link{font-size:13px;color:#79796f;text-decoration:none;transition:color .2s}
   .social-link span{margin:0 5px;color:#a07f48}
   .contact-location{font-size:13px;color:#79796f;letter-spacing:.04em}
-
+.contact-item{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:16px;width:min(520px,100%);padding:16px 0;border-bottom:1px solid #d9d2c4;text-decoration:none;color:#26261f;transition:color .2s,border-color .2s}
+.contact-item:hover{color:#806a40;border-color:#bfa878}
+.contact-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#887144}
+.contact-value{font-size:15px}
+.contact-arrow{color:#927647}
   footer{padding:24px 7.2%;background:#11120f;color:#8d8e85;display:flex;align-items:center;justify-content:space-between;font-size:8px;letter-spacing:.13em}
   .footer-mark{font-size:13px}
   .back-top{text-decoration:none;color:#c9b37f}

@@ -12,18 +12,6 @@ const sizes = [
   { key: "custom", value: "Custom size", titleKey: "size.custom", title: "Custom size", hintKey: "size.customh", hint: "Tell us what you need" },
 ];
 
-const heroSachets = [
-  { key: "610", cls: "hs1" },
-  { key: "612", cls: "hs2" },
-  { key: "67", cls: "hs3" },
-];
-
-const packColors = [
-  { value: "white", c: "#ffffff", key: "pack.white", label: "White" },
-  { value: "cream", c: "#f3ead6", key: "pack.cream", label: "Cream" },
-  { value: "black", c: "#141414", key: "pack.black", label: "Black" },
-  { value: "navy", c: "#14213d", key: "pack.navy", label: "Navy" },
-];
 ---
 
 <!doctype html>
@@ -72,9 +60,6 @@ const packColors = [
         --pack-bg: #ffffff;
         --pack-ink: #141414;
       }
-      body[data-pack="cream"] { --pack-bg: #f3ead6; --pack-ink: #2a2418; }
-      body[data-pack="black"] { --pack-bg: #141414; --pack-ink: #f5f1e8; }
-      body[data-pack="navy"]  { --pack-bg: #14213d; --pack-ink: #f5f1e8; }
 
       .sr-only {
         position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -144,17 +129,32 @@ const packColors = [
         background: radial-gradient(circle, rgba(199,164,91,.22), transparent 66%);
         filter: blur(10px);
       }
-      .hero__visual .sachet { margin-left: -22px; animation: float 6s ease-in-out infinite; transform: rotate(var(--r, 0deg)); }
-      .hero__visual .sachet:first-child { margin-left: 0; }
-      .hs1 { --w: clamp(96px, 26vw, 140px); --r: -8deg; animation-delay: -1s; }
-      .hs2 { --w: clamp(110px, 31vw, 170px); --r: 3deg; z-index: 2; animation-delay: -3s; }
-      .hs3 { --w: clamp(90px, 24vw, 130px); --r: 11deg; animation-delay: -5s; }
+      /* Photo mockup (hero + live preview) */
+      .mock {
+        position: relative; margin: 0; aspect-ratio: 917 / 877;
+        border-radius: 16px; overflow: hidden; background: #f3efe6;
+        box-shadow: 0 30px 60px -24px rgba(0,0,0,.75), 0 0 0 1px #30291d;
+      }
+      .mock[data-lang="sq"] { aspect-ratio: 872 / 877; }
+      .mock__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .mock__logo {
+        position: absolute; left: var(--x, 50%); top: var(--y, 51%);
+        width: var(--bw, 41%); height: var(--bh, 21%);
+        transform: translate(-50%, -50%) rotate(var(--rot, -8deg));
+        display: flex; align-items: center; justify-content: center; pointer-events: none;
+      }
+      /* Printed look: the logo's ink multiplies into the pack's shading */
+      .mock__logo img {
+        max-width: 100%; max-height: 100%; object-fit: contain;
+        mix-blend-mode: multiply; opacity: .93; filter: contrast(.97);
+      }
+      .hero-mock { width: min(100%, 520px); animation: float 7s ease-in-out infinite; }
       @keyframes float {
-        0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
-        50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .hero__visual .sachet { animation: none; }
+        .hero-mock { animation: none; }
         html { scroll-behavior: auto; }
       }
 
@@ -193,8 +193,8 @@ const packColors = [
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100%;
         mix-blend-mode: overlay; opacity: .55;
       }
-      /* Overlay does nothing on pure white, so darken it a little with multiply instead */
-      body[data-pack="white"] .sachet::before { mix-blend-mode: multiply; opacity: .12; }
+      /* Small size icons are white packs: overlay does nothing on white, so use a faint multiply */
+      .sachet::before { mix-blend-mode: multiply; opacity: .12; }
       /* Pillow shading, highlight and crimped seals, painted over the print like real foil */
       .sachet::after {
         content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
@@ -218,8 +218,6 @@ const packColors = [
         max-width: 100%; max-height: 100%; object-fit: contain;
         mix-blend-mode: multiply; opacity: .92; filter: saturate(.92) contrast(.96);
       }
-      body[data-pack="black"] .sachet__logo img,
-      body[data-pack="navy"] .sachet__logo img { mix-blend-mode: normal; opacity: .95; }
       .sachet .ph {
         display: flex; flex-direction: column; align-items: center; gap: .55em;
         font-weight: 800; letter-spacing: .16em; line-height: 1.25; opacity: .9;
@@ -293,11 +291,6 @@ const packColors = [
       .link-btn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
       .msg-err { color: #ff8e7a; font-size: 13px; margin: 8px 0 0; min-height: 0; }
 
-      .swatches { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-      .swatch { position: relative; cursor: pointer; }
-      .swatch__dot { display: block; width: 34px; height: 34px; border-radius: 50%; background: var(--c); border: 2px solid #3a3a3a; transition: .2s; }
-      .swatch input:checked + .swatch__dot { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(199,164,91,.35); }
-      .swatch input:focus-visible + .swatch__dot { outline: 2px solid var(--gold-2); outline-offset: 3px; }
       .note { color: #7f7a6e; font-size: 12px; margin: 10px 0 0; }
 
       .submit {
@@ -315,17 +308,7 @@ const packColors = [
       /* ---------- Preview card ---------- */
       .preview-card { position: sticky; top: 88px; background: linear-gradient(145deg, #1d1a14, #111); }
       .preview-card h2 { font-size: 22px; margin: 6px 0 18px; }
-      .preview-stage {
-        min-height: 440px; display: flex; align-items: center; justify-content: center;
-        border-radius: 12px; border: 1px solid #2a2418;
-        background: radial-gradient(circle at 50% 40%, rgba(199,164,91,.18), transparent 65%), #0d0d0d;
-      }
-      .preview-stage .sachet { --w: 190px; }
-      #previewSachet {
-        transform: perspective(900px) rotateY(-9deg) rotateX(2deg);
-        transition: transform .4s, background-color .25s, color .25s;
-      }
-      .preview-stage:hover #previewSachet { transform: perspective(900px) rotateY(0) rotateX(0); }
+      .preview-mock { border-radius: 12px; box-shadow: 0 0 0 1px #2a2418; }
       .summary { margin: 20px 0 0; display: grid; gap: 0; }
       .summary div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #393124; font-size: 13px; }
       .summary dt { color: var(--muted); }
@@ -357,6 +340,23 @@ const packColors = [
       details[open] summary::after { content: "–"; }
       details p { color: var(--muted); margin: 12px 0 0; max-width: 720px; }
 
+      .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+      .contact h2 { margin: 12px 0 14px; }
+      .contact__intro { color: var(--muted); max-width: 440px; margin: 0; }
+      .contact-details { border-top: 1px solid #393124; }
+      .contact-item, .contact-location {
+        display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: center;
+        padding: 20px 0; margin: 0; border-bottom: 1px solid #393124;
+        color: var(--text); text-decoration: none; transition: padding-left .25s;
+      }
+      .contact-location { grid-template-columns: 110px 1fr; }
+      .contact-item:hover { padding-left: 10px; }
+      .contact-item:hover .contact-value { color: var(--gold-2); }
+      .contact-item:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
+      .contact-label { color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+      .contact-value { font-family: var(--serif); font-size: 20px; overflow-wrap: anywhere; transition: color .2s; }
+      .contact-arrow { color: var(--gold); font-size: 20px; }
+
       footer { margin-top: 80px; border-top: 1px solid #262626; }
       footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 28px; color: #8a8576; font-size: 13px; }
       footer a { text-decoration: none; }
@@ -366,10 +366,8 @@ const packColors = [
         .hero .wrap, .layout, .story { grid-template-columns: 1fr; }
         .hero__visual { min-height: 300px; }
         .preview-card { position: static; order: -1; padding: 22px; }
-        .preview-stage { min-height: 330px; }
-        .preview-stage .sachet { --w: 140px; }
         .trust ul { grid-template-columns: 1fr 1fr; }
-        .steps { grid-template-columns: 1fr; }
+        .steps, .contact__grid { grid-template-columns: 1fr; }
         .nav a.link { display: none; }
       }
       @media (max-width: 640px) {
@@ -382,7 +380,7 @@ const packColors = [
     </style>
   </head>
 
-  <body data-pack="white">
+  <body>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/" aria-label="ABERCARE">ABER<span>CARE</span></a>
@@ -390,6 +388,7 @@ const packColors = [
           <a class="link" href="#sizes" data-i18n="nav.sizes">Sizes</a>
           <a class="link" href="#how" data-i18n="nav.how">How it works</a>
           <a class="link" href="#faq" data-i18n="nav.faq">FAQ</a>
+          <a class="link" href="#contact" data-i18n="nav.contact">Contact</a>
           <div class="lang" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="sq" aria-pressed="false">SQ</button>
@@ -418,13 +417,19 @@ const packColors = [
             </div>
           </div>
 
-          <div class="hero__visual" aria-hidden="true">
-            {heroSachets.map((s) => (
-              <div class={`sachet ${s.cls}`} data-size={s.key}>
-                <span class="sachet__logo"></span>
-                <span class="sachet__tag" data-i18n="mock.tag">WET WIPE</span>
-              </div>
-            ))}
+          <div class="hero__visual">
+            <figure class="mock hero-mock" data-mock>
+              <img
+                class="mock__img"
+                src="/images/abercare-pack-en.jpg"
+                width="917"
+                height="877"
+                alt="Wet wipe sachet with your logo"
+                data-i18n-alt="mock.alt"
+                fetchpriority="high"
+              />
+              <div class="mock__logo" aria-hidden="true"></div>
+            </figure>
           </div>
         </div>
       </section>
@@ -535,19 +540,7 @@ const packColors = [
               </div>
               <p class="msg-err" id="logoMsg" role="alert"></p>
 
-              <fieldset style="margin-top:22px">
-                <legend data-i18n="f.pack">Package colour (preview only)</legend>
-                <div class="swatches">
-                  {packColors.map((p, i) => (
-                    <label class="swatch" style={`--c:${p.c}`}>
-                      <input type="radio" name="pack" value={p.value} checked={i === 0} class="sr-only" />
-                      <span class="swatch__dot"></span>
-                      <span class="sr-only" data-i18n={p.key}>{p.label}</span>
-                    </label>
-                  ))}
-                </div>
-                <p class="note" data-i18n="pack.note">The preview is indicative — final artwork is confirmed with our team.</p>
-              </fieldset>
+              <p class="note" data-i18n="pack.note">The preview is indicative and shows a standard sachet. Final artwork is confirmed with our team.</p>
 
               <!-- Step 4 -->
               <h3 class="step-title" data-i18n="s4">4. Business information</h3>
@@ -592,12 +585,18 @@ const packColors = [
             <aside class="preview-card" aria-labelledby="prevTitle">
               <p class="eyebrow" data-i18n="prev.eyebrow">YOUR BRAND. YOUR DESIGN.</p>
               <h2 id="prevTitle" data-i18n="prev.title">Live preview</h2>
-              <div class="preview-stage" aria-hidden="true">
-                <div class="sachet" id="previewSachet" data-size="610">
-                  <span class="sachet__logo"></span>
-                  <span class="sachet__tag" data-i18n="mock.tag">WET WIPE</span>
-                </div>
-              </div>
+              <figure class="mock preview-mock" data-mock>
+                <img
+                  class="mock__img"
+                  src="/images/abercare-pack-en.jpg"
+                  width="917"
+                  height="877"
+                  alt="Wet wipe sachet with your logo"
+                  data-i18n-alt="mock.alt"
+                  loading="lazy"
+                />
+                <div class="mock__logo" aria-hidden="true"></div>
+              </figure>
               <dl class="summary">
                 <div><dt data-i18n="prev.size">Size</dt><dd id="sumSize">—</dd></div>
                 <div><dt data-i18n="prev.qty">Quantity</dt><dd id="sumQty">—</dd></div>
@@ -657,6 +656,32 @@ const packColors = [
           <details><summary data-i18n="faq.4q">Can I print in one color only?</summary><p data-i18n="faq.4a">Yes. Choose "Single color", or "Full color / CMYK" for multi-color artwork. Not sure? Choose "I need advice".</p></details>
         </div>
       </section>
+      <!-- Contact -->
+      <section class="block contact" id="contact">
+        <div class="wrap contact__grid">
+          <div>
+            <p class="eyebrow">ABERCARE</p>
+            <h2 data-i18n="contact.title">Get in touch</h2>
+            <p class="contact__intro" data-i18n="contact.intro">Send us a few details and we will reply with options and next steps.</p>
+          </div>
+          <div class="contact-details">
+            <a class="contact-item" href={`mailto:${contactEmail}`}>
+              <span class="contact-label" data-i18n="contact.email">Email</span>
+              <span class="contact-value">{contactEmail}</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-item" href="https://www.instagram.com/abercare.official/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">Instagram</span>
+              <span class="contact-value">@abercare.official</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+            <p class="contact-location">
+              <span class="contact-label" data-i18n="contact.location">Location</span>
+              <span class="contact-value" data-i18n="contact.city">Prishtina, Kosovo</span>
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -674,6 +699,12 @@ const packColors = [
           "nav.sizes": "Sizes",
           "nav.how": "How it works",
           "nav.faq": "FAQ",
+          "nav.contact": "Contact",
+          "contact.title": "Get in touch",
+          "contact.intro": "Send us a few details and we will reply with options and next steps.",
+          "contact.email": "Email",
+          "contact.location": "Location",
+          "contact.city": "Prishtina, Kosovo",
           "nav.quote": "Get a quote",
           "hero.eyebrow": "ABERCARE BUSINESS SOLUTIONS",
           "hero.t1": "Create your own",
@@ -717,12 +748,7 @@ const packColors = [
           "drop.main": "Drag & drop your logo here, or click to browse",
           "drop.hint": "PNG, JPG or SVG · max 5 MB",
           "drop.remove": "Remove logo",
-          "f.pack": "Package colour (preview only)",
-          "pack.white": "White",
-          "pack.cream": "Cream",
-          "pack.black": "Black",
-          "pack.navy": "Navy",
-          "pack.note": "The preview is indicative — final artwork is confirmed with our team.",
+          "pack.note": "The preview is indicative and shows a standard sachet. Final artwork is confirmed with our team.",
           "f.company": "Company name",
           "f.contact": "Contact person",
           "f.email": "Email address",
@@ -745,7 +771,7 @@ const packColors = [
           "prev.print": "Printing",
           "prev.fragrance": "Fragrance",
           "mock.logo": "YOUR LOGO",
-          "mock.tag": "WET WIPE",
+          "mock.alt": "Wet wipe sachet with your logo",
           "aside.q": "Have a question?",
           "how.title": "How it works",
           "how.1t": "Configure",
@@ -782,6 +808,12 @@ const packColors = [
           "nav.sizes": "Përmasat",
           "nav.how": "Si funksionon",
           "nav.faq": "Pyetje të shpeshta",
+          "nav.contact": "Kontakt",
+          "contact.title": "Na kontaktoni",
+          "contact.intro": "Na dërgoni disa detaje dhe do t'ju përgjigjemi me opsione dhe hapat e radhës.",
+          "contact.email": "Email",
+          "contact.location": "Vendndodhja",
+          "contact.city": "Prishtinë, Kosovë",
           "nav.quote": "Kërko ofertë",
           "hero.eyebrow": "ABERCARE – ZGJIDHJE PËR BIZNESE",
           "hero.t1": "Krijoni pecetat tuaja",
@@ -825,12 +857,7 @@ const packColors = [
           "drop.main": "Tërhiqni logon këtu ose klikoni për ta zgjedhur",
           "drop.hint": "PNG, JPG ose SVG · maks. 5 MB",
           "drop.remove": "Hiq logon",
-          "f.pack": "Ngjyra e paketimit (vetëm për pamje)",
-          "pack.white": "E bardhë",
-          "pack.cream": "Krem",
-          "pack.black": "E zezë",
-          "pack.navy": "Blu e errët",
-          "pack.note": "Pamja është vetëm orientuese — dizajni përfundimtar konfirmohet me ekipin tonë.",
+          "pack.note": "Pamja është vetëm orientuese dhe tregon një paketim standard. Dizajni përfundimtar konfirmohet me ekipin tonë.",
           "f.company": "Emri i kompanisë",
           "f.contact": "Personi kontaktues",
           "f.email": "Adresa e email-it",
@@ -853,7 +880,7 @@ const packColors = [
           "prev.print": "Printimi",
           "prev.fragrance": "Aroma",
           "mock.logo": "LOGOJA JUAJ",
-          "mock.tag": "PECETË E LAGUR",
+          "mock.alt": "Pecetë e lagur me logon tuaj",
           "aside.q": "Keni ndonjë pyetje?",
           "how.title": "Si funksionon",
           "how.1t": "Konfiguroni",
@@ -886,7 +913,6 @@ const packColors = [
         },
       };
 
-      const SIZE_KEYS = { "6 × 7 cm": "67", "6 × 10 cm": "610", "6 × 12 cm": "612", "Custom size": "custom" };
       const MAX_LOGO = 5 * 1024 * 1024;
       const ALLOWED = ["image/png", "image/jpeg", "image/svg+xml"];
 
@@ -901,7 +927,6 @@ const packColors = [
       const logoMsg = $("#logoMsg");
       const statusEl = $("#status");
       const submitBtn = $("#submitBtn");
-      const previewSachet = $("#previewSachet");
 
       let lang = "en";
       let logoUrl = null;
@@ -924,7 +949,49 @@ const packColors = [
       };
 
       /* ---------- Logo mockups ---------- */
+      /* Photo mockups: one image per language (with the sample text) plus a blank copy
+         used when a logo is uploaded. x/y/bw/bh/rot place the logo on the pack's print area. */
+      const MOCK = {
+        en: { full: "/images/abercare-pack-en.jpg", blank: "/images/abercare-pack-en-blank.jpg", w: 917, h: 877, x: "50.12%", y: "50.95%", bw: "41.44%", bh: "21.28%", rot: "-8.04deg" },
+        sq: { full: "/images/abercare-pack-sq.jpg", blank: "/images/abercare-pack-sq-blank.jpg", w: 872, h: 877, x: "50.88%", y: "51.18%", bw: "42.23%", bh: "20.62%", rot: "-7.67deg" },
+      };
+      Object.values(MOCK).forEach((m) => {
+        [m.full, m.blank].forEach((src) => {
+          const pre = new Image();
+          pre.src = src;
+        });
+      });
+
+      function renderMocks() {
+        const m = MOCK[lang] || MOCK.en;
+        $$("[data-mock]").forEach((fig) => {
+          fig.dataset.lang = lang;
+          fig.style.setProperty("--x", m.x);
+          fig.style.setProperty("--y", m.y);
+          fig.style.setProperty("--bw", m.bw);
+          fig.style.setProperty("--bh", m.bh);
+          fig.style.setProperty("--rot", m.rot);
+
+          const img = fig.querySelector(".mock__img");
+          const next = logoUrl ? m.blank : m.full;
+          if (img.getAttribute("src") !== next) img.setAttribute("src", next);
+          img.setAttribute("width", String(m.w));
+          img.setAttribute("height", String(m.h));
+
+          const overlay = fig.querySelector(".mock__logo");
+          overlay.replaceChildren();
+          if (logoUrl) {
+            const logo = new Image();
+            logo.src = logoUrl;
+            logo.alt = "";
+            logo.decoding = "async";
+            overlay.append(logo);
+          }
+        });
+      }
+
       function renderLogos() {
+        renderMocks();
         $$(".sachet__logo").forEach((el) => {
           el.replaceChildren();
           if (logoUrl) {
@@ -1006,10 +1073,7 @@ const packColors = [
 
       /* ---------- Live sync (size, colour, summary) ---------- */
       function sync() {
-        document.body.dataset.pack = val("pack") || "white";
-
         const sizeVal = val("size");
-        previewSachet.dataset.size = SIZE_KEYS[sizeVal] || "610";
 
         const isCustomSize = sizeVal === "Custom size";
         $("#customSizeField").hidden = !isCustomSize;
@@ -1040,6 +1104,9 @@ const packColors = [
         });
         $$("[data-i18n-placeholder]").forEach((el) => {
           el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+        $$("[data-i18n-alt]").forEach((el) => {
+          el.alt = t(el.dataset.i18nAlt);
         });
         document.title = t("meta.title");
         const md = $("#metaDesc");
@@ -1122,7 +1189,6 @@ const packColors = [
             "Quantity: " + qtyText,
             "Printing: " + data.get("printing"),
             "Fragrance: " + data.get("fragrance"),
-            "Preview package colour: " + data.get("pack"),
             "Logo file: " + (logoInput.files && logoInput.files[0] ? logoInput.files[0].name + " (attached manually)" : "not selected"),
             "",
             "Additional Information:",

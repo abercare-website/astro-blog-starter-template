@@ -171,44 +171,70 @@ const packColors = [
       .sachet {
         --w: 150px;
         --ratio: 6 / 10;
+        --seal: calc(var(--w) * .07);
         position: relative; flex: none;
         width: var(--w); aspect-ratio: var(--ratio);
         font-size: calc(var(--w) / 11);
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         padding: calc(var(--w) * .2) calc(var(--w) * .1);
-        background:
-          linear-gradient(105deg, rgba(255,255,255,0) 28%, rgba(255,255,255,.22) 45%, rgba(255,255,255,0) 62%),
-          var(--pack-bg);
+        background: var(--pack-bg);
         color: var(--pack-ink);
-        border-radius: 3px;
-        box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 0 0 1px rgba(128,128,128,.25);
+        border-radius: 2px 2px 3px 3px;
+        box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 22px 30px -6px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.35);
         overflow: hidden; transition: background-color .25s, color .25s;
       }
       .sachet[data-size="67"]     { --ratio: 6 / 7; }
       .sachet[data-size="610"]    { --ratio: 6 / 10; }
       .sachet[data-size="612"]    { --ratio: 6 / 12; }
       .sachet[data-size="custom"] { --ratio: 6 / 9; }
-      .sachet::before, .sachet::after {
-        content: ""; position: absolute; left: 0; right: 0; height: calc(var(--w) * .09);
-        background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--pack-ink) 24%, transparent) 0 1px, transparent 1px 3px);
+      /* Foil crinkle texture (blends into the pack colour) */
+      .sachet::before {
+        content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='400'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='5' seed='11'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") center / 100% 100%;
+        mix-blend-mode: overlay; opacity: .55;
       }
-      .sachet::before { top: 0; border-bottom: 1px solid color-mix(in srgb, var(--pack-ink) 14%, transparent); }
-      .sachet::after { bottom: 0; border-top: 1px solid color-mix(in srgb, var(--pack-ink) 14%, transparent); }
+      /* Overlay does nothing on pure white, so darken it a little with multiply instead */
+      body[data-pack="white"] .sachet::before { mix-blend-mode: multiply; opacity: .12; }
+      /* Pillow shading, highlight and crimped seals, painted over the print like real foil */
+      .sachet::after {
+        content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+        background:
+          radial-gradient(ellipse 60% 34% at 32% 28%, rgba(255,255,255,.15), transparent 75%),
+          linear-gradient(90deg, transparent 14%, rgba(255,255,255,.08) 27%, transparent 42%),
+          linear-gradient(90deg, rgba(0,0,0,.22), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 72%, rgba(0,0,0,.22)),
+          linear-gradient(180deg, rgba(0,0,0,.24) 0, rgba(0,0,0,0) 13%, rgba(0,0,0,0) 87%, rgba(0,0,0,.24) 100%),
+          repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1px, rgba(255,255,255,.16) 1px 2px, transparent 2px 3.5px) 0 0 / 100% var(--seal) no-repeat,
+          repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 1px, rgba(255,255,255,.16) 1px 2px, transparent 2px 3.5px) 0 100% / 100% var(--seal) no-repeat,
+          linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)) 0 var(--seal) / 100% 1px no-repeat,
+          linear-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3)) 0 calc(100% - var(--seal)) / 100% 1px no-repeat;
+      }
+      .sachet__logo, .sachet__tag { position: relative; }
       .sachet__logo {
         flex: 1; width: 100%; min-height: 0;
         display: flex; align-items: center; justify-content: center; text-align: center;
       }
-      .sachet__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+      /* Printed look: ink multiplies into light packs */
+      .sachet__logo img {
+        max-width: 100%; max-height: 100%; object-fit: contain;
+        mix-blend-mode: multiply; opacity: .92; filter: saturate(.92) contrast(.96);
+      }
+      body[data-pack="black"] .sachet__logo img,
+      body[data-pack="navy"] .sachet__logo img { mix-blend-mode: normal; opacity: .95; }
       .sachet .ph {
-        font-weight: 800; letter-spacing: .14em; line-height: 1.3;
-        padding: .55em .7em; border: 1px dashed color-mix(in srgb, var(--pack-ink) 55%, transparent);
-        border-radius: 2px; opacity: .8;
+        display: flex; flex-direction: column; align-items: center; gap: .55em;
+        font-weight: 800; letter-spacing: .16em; line-height: 1.25; opacity: .9;
+      }
+      .sachet .ph::before {
+        content: ""; width: 2.2em; height: 2.2em; border-radius: 50%;
+        border: .2em solid currentColor;
+        background: radial-gradient(circle, currentColor 0 .32em, transparent .34em);
       }
       .sachet__tag { font-size: .62em; letter-spacing: .2em; opacity: .55; margin-top: .6em; font-weight: 600; }
 
-      .sachet--mini { --w: 52px; padding: calc(var(--w) * .22) calc(var(--w) * .12); box-shadow: 0 6px 14px rgba(0,0,0,.5), inset 0 0 0 1px rgba(128,128,128,.25); }
+      .sachet--mini { --w: 52px; padding: calc(var(--w) * .22) calc(var(--w) * .12); box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 10px -3px rgba(0,0,0,.55); }
       .sachet--mini .sachet__tag { display: none; }
-      .sachet--mini .ph { font-size: 0; width: 30px; height: 14px; display: block; padding: 0; }
+      .sachet--mini .ph { font-size: 0; gap: 0; }
+      .sachet--mini .ph::before { width: 15px; height: 15px; border-width: 2px; background: radial-gradient(circle, currentColor 0 2px, transparent 2.5px); }
 
       /* ---------- Configurator ---------- */
       .config { padding: 70px 0 30px; }
@@ -295,6 +321,11 @@ const packColors = [
         background: radial-gradient(circle at 50% 40%, rgba(199,164,91,.18), transparent 65%), #0d0d0d;
       }
       .preview-stage .sachet { --w: 190px; }
+      #previewSachet {
+        transform: perspective(900px) rotateY(-9deg) rotateX(2deg);
+        transition: transform .4s, background-color .25s, color .25s;
+      }
+      .preview-stage:hover #previewSachet { transform: perspective(900px) rotateY(0) rotateX(0); }
       .summary { margin: 20px 0 0; display: grid; gap: 0; }
       .summary div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid #393124; font-size: 13px; }
       .summary dt { color: var(--muted); }

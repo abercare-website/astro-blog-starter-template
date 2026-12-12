@@ -340,23 +340,6 @@ const sizes = [
       details[open] summary::after { content: "–"; }
       details p { color: var(--muted); margin: 12px 0 0; max-width: 720px; }
 
-      .contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-      .contact h2 { margin: 12px 0 14px; }
-      .contact__intro { color: var(--muted); max-width: 440px; margin: 0; }
-      .contact-details { border-top: 1px solid #393124; }
-      .contact-item, .contact-location {
-        display: grid; grid-template-columns: 110px 1fr auto; gap: 16px; align-items: center;
-        padding: 20px 0; margin: 0; border-bottom: 1px solid #393124;
-        color: var(--text); text-decoration: none; transition: padding-left .25s;
-      }
-      .contact-location { grid-template-columns: 110px 1fr; }
-      .contact-item:hover { padding-left: 10px; }
-      .contact-item:hover .contact-value { color: var(--gold-2); }
-      .contact-item:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; }
-      .contact-label { color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
-      .contact-value { font-family: var(--serif); font-size: 20px; overflow-wrap: anywhere; transition: color .2s; }
-      .contact-arrow { color: var(--gold); font-size: 20px; }
-
       footer { margin-top: 80px; border-top: 1px solid #262626; }
       footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding-block: 28px; color: #8a8576; font-size: 13px; }
       footer a { text-decoration: none; }
@@ -367,7 +350,7 @@ const sizes = [
         .hero__visual { min-height: 300px; }
         .preview-card { position: static; order: -1; padding: 22px; }
         .trust ul { grid-template-columns: 1fr 1fr; }
-        .steps, .contact__grid { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
         .nav a.link { display: none; }
       }
       @media (max-width: 640px) {
@@ -388,7 +371,6 @@ const sizes = [
           <a class="link" href="#sizes" data-i18n="nav.sizes">Sizes</a>
           <a class="link" href="#how" data-i18n="nav.how">How it works</a>
           <a class="link" href="#faq" data-i18n="nav.faq">FAQ</a>
-          <a class="link" href="#contact" data-i18n="nav.contact">Contact</a>
           <div class="lang" role="group" aria-label="Language">
             <button type="button" data-lang="en" aria-pressed="true">EN</button>
             <button type="button" data-lang="sq" aria-pressed="false">SQ</button>
@@ -656,32 +638,6 @@ const sizes = [
           <details><summary data-i18n="faq.4q">Can I print in one color only?</summary><p data-i18n="faq.4a">Yes. Choose "Single color", or "Full color / CMYK" for multi-color artwork. Not sure? Choose "I need advice".</p></details>
         </div>
       </section>
-      <!-- Contact -->
-      <section class="block contact" id="contact">
-        <div class="wrap contact__grid">
-          <div>
-            <p class="eyebrow">ABERCARE</p>
-            <h2 data-i18n="contact.title">Get in touch</h2>
-            <p class="contact__intro" data-i18n="contact.intro">Send us a few details and we will reply with options and next steps.</p>
-          </div>
-          <div class="contact-details">
-            <a class="contact-item" href={`mailto:${contactEmail}`}>
-              <span class="contact-label" data-i18n="contact.email">Email</span>
-              <span class="contact-value">{contactEmail}</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a class="contact-item" href="https://www.instagram.com/abercare.official/" target="_blank" rel="noopener noreferrer">
-              <span class="contact-label">Instagram</span>
-              <span class="contact-value">@abercare.official</span>
-              <span class="contact-arrow" aria-hidden="true">↗</span>
-            </a>
-            <p class="contact-location">
-              <span class="contact-label" data-i18n="contact.location">Location</span>
-              <span class="contact-value" data-i18n="contact.city">Prishtina, Kosovo</span>
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer>
@@ -699,12 +655,6 @@ const sizes = [
           "nav.sizes": "Sizes",
           "nav.how": "How it works",
           "nav.faq": "FAQ",
-          "nav.contact": "Contact",
-          "contact.title": "Get in touch",
-          "contact.intro": "Send us a few details and we will reply with options and next steps.",
-          "contact.email": "Email",
-          "contact.location": "Location",
-          "contact.city": "Prishtina, Kosovo",
           "nav.quote": "Get a quote",
           "hero.eyebrow": "ABERCARE BUSINESS SOLUTIONS",
           "hero.t1": "Create your own",
@@ -808,12 +758,6 @@ const sizes = [
           "nav.sizes": "Përmasat",
           "nav.how": "Si funksionon",
           "nav.faq": "Pyetje të shpeshta",
-          "nav.contact": "Kontakt",
-          "contact.title": "Na kontaktoni",
-          "contact.intro": "Na dërgoni disa detaje dhe do t'ju përgjigjemi me opsione dhe hapat e radhës.",
-          "contact.email": "Email",
-          "contact.location": "Vendndodhja",
-          "contact.city": "Prishtinë, Kosovë",
           "nav.quote": "Kërko ofertë",
           "hero.eyebrow": "ABERCARE – ZGJIDHJE PËR BIZNESE",
           "hero.t1": "Krijoni pecetat tuaja",

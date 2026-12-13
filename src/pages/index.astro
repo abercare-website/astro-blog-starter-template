@@ -2,7 +2,7 @@
 // src/pages/index.astro
 // Optional: set PUBLIC_FORM_ENDPOINT in your .env (e.g. a Formspree / Web3Forms URL).
 // If it is empty, the form falls back to opening the visitor's email app (mailto).
-const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "/api/quote";
 const contactEmail = "info@abercare.net";
 
 const sizes = [
@@ -142,12 +142,11 @@ const sizes = [
         width: var(--bw, 41%); height: var(--bh, 21%);
         transform: translate(-50%, -50%) rotate(var(--rot, -8deg));
         display: flex; align-items: center; justify-content: center; pointer-events: none;
+        /* Printed look: white areas of the logo disappear and its ink multiplies into the foil shading.
+           The blend is set on this transformed layer, because it isolates its own children. */
+        mix-blend-mode: multiply; opacity: .93;
       }
-      /* Printed look: the logo's ink multiplies into the pack's shading */
-      .mock__logo img {
-        max-width: 100%; max-height: 100%; object-fit: contain;
-        mix-blend-mode: multiply; opacity: .93; filter: contrast(.97);
-      }
+      .mock__logo img { max-width: 94%; max-height: 94%; object-fit: contain; }
       .hero-mock { width: min(100%, 520px); animation: float 7s ease-in-out infinite; }
       @keyframes float {
         0%, 100% { transform: translateY(0); }
@@ -205,7 +204,7 @@ const sizes = [
       .size-card:hover .size-card__body { border-color: #5a4b2d; }
       .size-card__art { width: 100%; aspect-ratio: 480 / 320; }
       .size-mock { position: relative; overflow: hidden; border-radius: 8px; background: #f3efe6; --rot: 0deg; }
-      .size-mock img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .size-mock > img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .size-ph {
         font-family: var(--sans); font-weight: 800; font-size: 7px; line-height: 1.2;
         letter-spacing: .14em; color: #1c1c1c; opacity: .8; text-align: center; white-space: nowrap;
@@ -969,14 +968,74 @@ const sizes = [
           clearLogo();
           return;
         }
-        if (logoUrl) URL.revokeObjectURL(logoUrl);
-        logoUrl = URL.createObjectURL(file);
-        fileName.textContent = file.name;
-        dropFile.hidden = false;
-        renderLogos();
+        const token = ++logoToken;
+        const rawUrl = URL.createObjectURL(file);
+        trimLogo(rawUrl).then((url) => {
+          if (token !== logoToken) {
+            if (url !== rawUrl) URL.revokeObjectURL(url);
+            URL.revokeObjectURL(rawUrl);
+            return;
+          }
+          if (url !== rawUrl) URL.revokeObjectURL(rawUrl);
+          if (logoUrl) URL.revokeObjectURL(logoUrl);
+          logoUrl = url;
+          fileName.textContent = file.name;
+          dropFile.hidden = false;
+          renderLogos();
+        });
+      }
+
+      /* Crop transparent / near-white margins so the logo fills the print area instead of
+         sitting as a small square. Falls back to the original file on any problem. */
+      let logoToken = 0;
+      function trimLogo(url) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const sw = img.naturalWidth, sh = img.naturalHeight;
+              if (!sw || !sh) return resolve(url);
+              const k = Math.min(1, 1200 / Math.max(sw, sh));
+              const w = Math.max(1, Math.round(sw * k)), h = Math.max(1, Math.round(sh * k));
+              const c = document.createElement("canvas");
+              c.width = w; c.height = h;
+              const ctx = c.getContext("2d", { willReadFrequently: true });
+              ctx.drawImage(img, 0, 0, w, h);
+              const d = ctx.getImageData(0, 0, w, h).data;
+              let x0 = w, y0 = h, x1 = -1, y1 = -1;
+              for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                  const i = (y * w + x) * 4;
+                  const inked = d[i + 3] > 24 && (d[i] < 238 || d[i + 1] < 238 || d[i + 2] < 238);
+                  if (inked) {
+                    if (x < x0) x0 = x;
+                    if (x > x1) x1 = x;
+                    if (y < y0) y0 = y;
+                    if (y > y1) y1 = y;
+                  }
+                }
+              }
+              if (x1 < 0) return resolve(url);
+              const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+              if (bw > w * 0.96 && bh > h * 0.96) return resolve(url);
+              const pad = Math.round(Math.max(bw, bh) * 0.03);
+              const ox = Math.max(0, x0 - pad), oy = Math.max(0, y0 - pad);
+              const ow = Math.min(w - ox, bw + pad * 2), oh = Math.min(h - oy, bh + pad * 2);
+              const out = document.createElement("canvas");
+              out.width = ow; out.height = oh;
+              out.getContext("2d").drawImage(c, ox, oy, ow, oh, 0, 0, ow, oh);
+              out.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : url), "image/png");
+            } catch (_) {
+              resolve(url);
+            }
+          };
+          img.onerror = () => resolve(url);
+          img.src = url;
+        });
       }
 
       function clearLogo() {
+        logoToken++;
         if (logoUrl) URL.revokeObjectURL(logoUrl);
         logoUrl = null;
         logoInput.value = "";
@@ -1085,6 +1144,36 @@ const sizes = [
         const sizeText = isCustomSize ? "Custom size: " + (data.get("customSize") || "") : data.get("size");
         const qtyText = isCustomQty ? "Custom quantity: " + (data.get("customQty") || "") : data.get("quantity");
 
+        const openMail = () => {
+          // Fallback: open the visitor's email app
+          const subject = encodeURIComponent("New ABERCARE Custom Wet Wipes Inquiry");
+          const body = encodeURIComponent(
+            [
+              "New Custom Wet Wipes Inquiry",
+              "",
+              "Company: " + data.get("company"),
+              "Contact: " + data.get("contact"),
+              "Email: " + data.get("email"),
+              "Phone: " + (data.get("phone") || "-"),
+              "Location: " + data.get("location"),
+              "Site language: " + lang.toUpperCase(),
+              "",
+              "Package Size: " + sizeText,
+              "Quantity: " + qtyText,
+              "Printing: " + data.get("printing"),
+              "Fragrance: " + data.get("fragrance"),
+              "Logo file: " + (logoInput.files && logoInput.files[0] ? logoInput.files[0].name + " (attached manually)" : "not selected"),
+              "",
+              "Additional Information:",
+              data.get("message") || "-",
+              "",
+              "Please contact this customer with a quotation.",
+            ].join("\n")
+          );
+          alert(t("form.mailto"));
+          window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        };
+
         if (endpoint) {
           try {
             submitBtn.disabled = true;
@@ -1100,13 +1189,16 @@ const sizes = [
               body: payload,
               headers: { Accept: "application/json" },
             });
+            if (res.status === 404 || res.status === 405) throw new Error("no-endpoint");
             if (!res.ok) throw new Error("HTTP " + res.status);
             form.reset();
             clearLogo();
             sync();
             showStatus("form.success", "ok");
-          } catch (_) {
-            showStatus("form.error", "err");
+          } catch (err) {
+            // No API route (for example while testing locally): fall back to the visitor's email app
+            if (err && err.message === "no-endpoint") openMail();
+            else showStatus("form.error", "err");
           } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = t("form.submit");
@@ -1114,33 +1206,7 @@ const sizes = [
           return;
         }
 
-        // Fallback: open the visitor's email app
-        const subject = encodeURIComponent("New ABERCARE Custom Wet Wipes Inquiry");
-        const body = encodeURIComponent(
-          [
-            "New Custom Wet Wipes Inquiry",
-            "",
-            "Company: " + data.get("company"),
-            "Contact: " + data.get("contact"),
-            "Email: " + data.get("email"),
-            "Phone: " + (data.get("phone") || "-"),
-            "Location: " + data.get("location"),
-            "Site language: " + lang.toUpperCase(),
-            "",
-            "Package Size: " + sizeText,
-            "Quantity: " + qtyText,
-            "Printing: " + data.get("printing"),
-            "Fragrance: " + data.get("fragrance"),
-            "Logo file: " + (logoInput.files && logoInput.files[0] ? logoInput.files[0].name + " (attached manually)" : "not selected"),
-            "",
-            "Additional Information:",
-            data.get("message") || "-",
-            "",
-            "Please contact this customer with a quotation.",
-          ].join("\n")
-        );
-        alert(t("form.mailto"));
-        window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        openMail();
       });
 
       applyLang(lang);

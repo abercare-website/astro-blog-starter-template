@@ -124,6 +124,20 @@ const sizes = [
 
       /* ---------- Hero ---------- */
       .hero { padding: 72px 0 40px; }
+      /* Finishes gallery */
+      .finish-head { max-width: 640px; margin: 0 0 28px; }
+      .finish-head h2 { margin: 8px 0 10px; }
+      .finish-head p { color: var(--muted); margin: 0; }
+      .finish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .finish figure.mock { container-type: inline-size; aspect-ratio: 917 / 877; }
+      .finish__txt { font: 800 5.4cqw/1 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--ink, #111); }
+      .finish__txt--gold { background: linear-gradient(180deg, #f6dd92 0%, #c79a3c 55%, #ecc96f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .finish h3 { margin: 12px 0 4px; font-size: 16px; }
+      .finish p { margin: 0; color: var(--muted); font-size: 14px; }
+      .finish-foot { margin-top: 26px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+      @media (max-width: 900px) { .finish-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+      @media (max-width: 340px) { .finish-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) { .finish__txt { font-size: 6.2cqw; } .finish h3 { font-size: 14px; } .finish p { font-size: 12.5px; } }
       .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border-radius: 999px; background: #25d366; color: #0b2e16; font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
       .wa-float:hover { filter: brightness(1.06); }
       @media (max-width: 640px) { .wa-float { padding: 14px; } .wa-float span { display: none; } }
@@ -632,6 +646,77 @@ const sizes = [
         </div>
       </section>
 
+      <!-- Finishes -->
+      <section class="block" id="finishes">
+        <div class="wrap">
+          <div class="finish-head">
+            <p class="eyebrow" data-i18n="gal.eyebrow">FINISHES &amp; COLOURS</p>
+            <h2 data-i18n="gal.title">Your pack, your look</h2>
+            <p data-i18n="gal.sub">A few of the looks we can print. Your own colours, patterns and artwork are possible too.</p>
+          </div>
+          <div class="finish-grid">
+            <article class="finish">
+              <figure class="mock finish-mock" data-finish="plain" style="--ink:#1a1a1a">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.1t">T1</h3>
+              <p data-i18n="gal.1d">D1</p>
+            </article>
+            <article class="finish">
+              <figure class="mock finish-mock is-wrap wrap-dark" data-finish="wrap" style="--tint:#0d0d0d;--ink:#ffffff">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.2t">T2</h3>
+              <p data-i18n="gal.2d">D2</p>
+            </article>
+            <article class="finish">
+              <figure class="mock finish-mock is-wrap wrap-dark" data-finish="wrap" style="--tint:#0d0d0d">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt finish__txt--gold" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.3t">T3</h3>
+              <p data-i18n="gal.3d">D3</p>
+            </article>
+            <article class="finish">
+              <figure class="mock finish-mock is-wrap wrap-color" data-finish="wrap" style="--tint:#1f5a36;--ink:#ffffff">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.4t">T4</h3>
+              <p data-i18n="gal.4d">D4</p>
+            </article>
+            <article class="finish">
+              <figure class="mock finish-mock is-wrap wrap-color" data-finish="wrap" style="--tint:#1b6fd1;--ink:#ffffff">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.5t">T5</h3>
+              <p data-i18n="gal.5d">D5</p>
+            </article>
+            <article class="finish">
+              <figure class="mock finish-mock is-wrap wrap-color" data-finish="wrap" style="--tint:#c8ad7f;--ink:#3a2a14">
+                <img class="mock__img" alt="" width="917" height="877" />
+                <span class="mock__tint" aria-hidden="true"></span><span class="mock__shade" aria-hidden="true"></span>
+                <div class="mock__logo" aria-hidden="true"><span class="finish__txt" data-i18n="gal.logo">YOUR LOGO</span></div>
+              </figure>
+              <h3 data-i18n="gal.6t">T6</h3>
+              <p data-i18n="gal.6d">D6</p>
+            </article>
+          </div>
+          <div class="finish-foot">
+            <span data-i18n="gal.note">These are illustrations of colour combinations. Final colours and finishes are confirmed with you before production.</span>
+            <a class="btn primary" href="#quote" data-i18n="gal.cta">Design your own</a>
+          </div>
+        </div>
+      </section>
+
       <!-- FAQ -->
       <section class="block" id="faq">
         <div class="wrap">
@@ -828,6 +913,24 @@ const sizes = [
           "who.3": "Hotels",
           "who.4": "Catering & events",
           "faq.title": "Frequently asked questions",
+          "gal.eyebrow": "FINISHES & COLOURS",
+          "gal.title": "Your pack, your look",
+          "gal.sub": "A few of the looks we can print. Your own colours, patterns and artwork are possible too.",
+          "gal.logo": "YOUR LOGO",
+          "gal.1t": "Clean white",
+          "gal.1d": "Matte white pack with a crisp one-colour logo.",
+          "gal.2t": "Midnight black",
+          "gal.2d": "Deep black pack with your logo in white.",
+          "gal.3t": "Black & gold",
+          "gal.3d": "Black pack with gold-coloured print.",
+          "gal.4t": "Forest green",
+          "gal.4d": "Rich green pack with a white logo.",
+          "gal.5t": "Ocean blue",
+          "gal.5d": "Bright blue pack that stands out on the table.",
+          "gal.6t": "Natural kraft",
+          "gal.6d": "Warm kraft-style colour for eco-minded brands.",
+          "gal.note": "These are illustrations of colour combinations. Final colours and finishes are confirmed with you before production.",
+          "gal.cta": "Design your own",
           "faq.1q": "Can I order a custom size?",
           "faq.1a": "Yes. Choose \"Custom size\" and tell us the dimensions you need.",
           "faq.2q": "Which logo file should I upload?",
@@ -957,6 +1060,24 @@ const sizes = [
           "who.3": "Hotele",
           "who.4": "Katering & evente",
           "faq.title": "Pyetje të shpeshta",
+          "gal.eyebrow": "NGJYRA DHE PAMJE",
+          "gal.title": "Paketimi juaj, stili juaj",
+          "gal.sub": "Disa nga pamjet që mund t'i printojmë. Ngjyrat, motivet dhe dizajni juaj janë gjithashtu të mundshëm.",
+          "gal.logo": "LOGO JUAJ",
+          "gal.1t": "E bardhë e pastër",
+          "gal.1d": "Paketim i bardhë mat me logo njëngjyrëshe të qartë.",
+          "gal.2t": "E zezë mesnate",
+          "gal.2d": "Paketim i zi i thellë me logon tuaj të bardhë.",
+          "gal.3t": "E zezë dhe ari",
+          "gal.3d": "Paketim i zi me printim në ngjyrë ari.",
+          "gal.4t": "E gjelbër e thellë",
+          "gal.4d": "Paketim i gjelbër me logo të bardhë.",
+          "gal.5t": "Blu oqeani",
+          "gal.5d": "Paketim blu i ndritshëm që dallon në tavolinë.",
+          "gal.6t": "Kraft natyral",
+          "gal.6d": "Ngjyrë e ngrohtë në stil kraft për marka të ndjeshme ndaj mjedisit.",
+          "gal.note": "Këto janë ilustrime të kombinimeve të ngjyrave. Ngjyrat dhe përfundimi final konfirmohen me ju para prodhimit.",
+          "gal.cta": "Dizajnoni të vetin",
           "faq.1q": "A mund të porosis përmasë të personalizuar?",
           "faq.1a": "Po. Zgjidhni \"Përmasë e personalizuar\" dhe na shkruani përmasat që ju duhen.",
           "faq.2q": "Cilin skedar logoje duhet ta ngarkoj?",
@@ -1018,6 +1139,28 @@ const sizes = [
           pre.src = src;
         });
       });
+
+      function initFinishes() {
+        const m = MOCK.en;
+        $$("[data-finish]").forEach((fig) => {
+          fig.style.setProperty("--rot", m.rot);
+          fig.querySelector(".mock__img").src = m.blank;
+          if (fig.dataset.finish === "wrap") {
+            fig.style.setProperty("--mask", 'url("' + m.mask + '")');
+            fig.style.setProperty("--photo", 'url("' + m.blank + '")');
+            fig.style.setProperty("--ww", m.ww);
+            fig.style.setProperty("--wh", m.wh);
+            fig.style.setProperty("--x", m.wx);
+            fig.style.setProperty("--y", m.wy);
+          } else {
+            fig.style.setProperty("--x", m.x);
+            fig.style.setProperty("--y", m.y);
+            fig.style.setProperty("--bw", m.bw);
+            fig.style.setProperty("--bh", m.bh);
+          }
+        });
+      }
+      initFinishes();
 
       function renderMocks() {
         const m = MOCK[lang] || MOCK.en;
